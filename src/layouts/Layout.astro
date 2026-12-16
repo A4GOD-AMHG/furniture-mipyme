@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { negocio } from '../data/negocio';
+
+interface Props {
+  title: string;
+  description: string;
+  faqs?: { q: string; a: string }[];
+}
+const { title, description, faqs = [] } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL('/img/sala.webp', Astro.site);
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HomeAndConstructionBusiness',
+    additionalType: 'https://schema.org/FurnitureStore',
+    name: negocio.nombre,
+    description,
+    url: canonical.href,
+    image: ogImage.href,
+    telephone: negocio.telefono,
+    email: negocio.email,
+    priceRange: '$$',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: negocio.direccion,
+      addressLocality: negocio.ciudad,
+      addressRegion: negocio.provincia,
+      postalCode: negocio.cp,
+      addressCountry: 'CU',
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: negocio.lat, longitude: negocio.lng },
+    hasMap: `https://www.openstreetmap.org/?mlat=${negocio.lat}&mlon=${negocio.lng}#map=17/${negocio.lat}/${negocio.lng}`,
+    areaServed: ['Cienfuegos', 'Palmira', 'Cruces', 'Rodas', 'Abreus', 'Cumanayagua', 'Aguada de Pasajeros', 'Lajas'],
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '08:00',
+      closes: '17:00',
+    },
+    sameAs: [negocio.instagram, negocio.facebook],
+  },
+  faqs.length && {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+].filter(Boolean);
+---
+<!doctype html>
+<html lang="es-CU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#a85338" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CU" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="geo.region" content="CU-06" />
+    <meta name="geo.placename" content={`${negocio.direccion}, ${negocio.ciudad}`} />
+    <meta name="geo.position" content={`${negocio.lat};${negocio.lng}`} />
+    <meta name="ICBM" content={`${negocio.lat}, ${negocio.lng}`} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    />
+    <link rel="preload" as="image" href="/img/sala.webp" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
