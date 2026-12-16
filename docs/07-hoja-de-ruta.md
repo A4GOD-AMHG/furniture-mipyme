@@ -1,37 +1,32 @@
 # 7. Hoja de ruta: las tareas en orden
 
-Cada tarea es **una rama y un Pull Request** hacia `development` (ver [02-flujo-git.md](./02-flujo-git.md)). No empieces la siguiente hasta que el revisor apruebe la anterior. Si una tarea es muy grande, divídela en varios PRs (por ejemplo, la 4 se puede hacer sección por sección).
+Cada tarea es **una rama y un Pull Request** hacia `development` (ver [02-flujo-git.md](./02-flujo-git.md)). No empieces la siguiente hasta que el revisor apruebe la anterior. Si una tarea es muy grande, divídela en varios PRs (por ejemplo, la 5 se puede hacer sección por sección).
 
-**Qué hay ahora:** una sola página (`src/pages/index.astro`, ~370 líneas) con todo adentro: datos, secciones, un mapa con Leaflet y un formulario que abre WhatsApp. Los estilos están en CSS normal (`src/styles/global.css`). Vue, Tailwind y shadcn-vue se instalan en la Tarea 0.
+**Qué hay ahora:** una sola página (`src/pages/index.astro`, ~370 líneas) con todo adentro: datos, secciones, un mapa con Leaflet y un formulario que abre WhatsApp. Los estilos están en CSS normal (`src/styles/global.css`). Vue, Tailwind y shadcn-vue ya están instalados pero todavía no se usan.
 
 **A dónde vamos:** un sitio **multipágina** (no SPA) con Inicio, Servicios, Catálogo y Contacto, donde cada servicio y cada mueble en venta tiene su página con su foto al compartir por WhatsApp, y desde cualquier parte se llega a WhatsApp con un clic.
 
 ---
 
-## Tarea 0 — Instalar el stack (la hace el revisor) · rama `chore/instalar-stack`
+## Tarea 0 — Instalar el stack ✅ (ya hecha por el revisor)
 
-Todo en la última versión (`latest`). Ya están listos `components.json` (shadcn-vue) y el alias `@/*` en `tsconfig.json`.
+Ya están instalados, en su última versión: Astro, Vue (`@astrojs/vue`), Tailwind CSS 4 (`@tailwindcss/vite`), el sitemap (`@astrojs/sitemap`) y la base de shadcn-vue (`components.json`, `src/lib/utils.ts` y sus colores en `global.css`, apuntando a la paleta de la tapicería). Mira `astro.config.mjs` para ver cómo se conectan.
 
-```bash
-git switch development && git pull && git switch -c chore/instalar-stack
+Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
 
-# 1. Astro a la última versión (actualiza también sus integraciones)
-pnpm dlx @astrojs/upgrade
+## Tarea 1 — Generar las imágenes con ChatGPT · rama `chore/imagenes`
 
-# 2. Vue y Tailwind (edita astro.config.mjs solo)
-pnpm astro add vue tailwind --yes
+**Aprendes:** el flujo completo de Git (rama → commit → push → PR) sin tocar código todavía, y cómo se manejan las imágenes en una web.
 
-# 3. shadcn-vue (usa el components.json que ya existe)
-pnpm dlx shadcn-vue@latest init
+1. Sigue **[08-imagenes.md](./08-imagenes.md)** paso a paso: genera las 9 imágenes en ChatGPT, comprímelas con Squoosh y guárdalas con el nombre y la carpeta exactos de la tabla.
+2. Haz **un commit por grupo**, en inglés:
+   - `chore(images): add workshop gallery photos`
+   - `chore(images): add catalog sofa photos`
+3. Todavía no las uses en el código: eso viene en las tareas siguientes (galería en la 3 y la 6, catálogo en la 8).
 
-pnpm build
-```
+**Listo cuando:** están las 9 en `src/assets/galeria/` y `src/assets/catalogo/`, cada una pesa menos de 500 KB y pasa la lista de revisión de [08-imagenes.md](./08-imagenes.md).
 
-Después de `init`, revisa `src/styles/global.css`: shadcn agrega `@import "tailwindcss"` y sus variables (`--primary`, `--background`…). Apúntalas a la paleta de la tapicería (terracota, lino, tinta) en vez del gris por defecto. El CSS viejo de la página se queda hasta la Tarea 4.
-
-**Listo cuando:** `pnpm build` pasa y la página se ve igual que antes.
-
-## Tarea 1 — Conectar el `.env` · rama `feat/variables-entorno`
+## Tarea 2 — Conectar el `.env` · rama `feat/variables-entorno`
 
 **Aprendes:** variables de entorno, `astro:env`, importar módulos.
 
@@ -43,7 +38,7 @@ Después de `init`, revisa `src/styles/global.css`: shadcn agrega `@import "tail
 
 **Listo cuando:** cambias `WHATSAPP_NUMBER` en `.env`, reinicias `pnpm dev`, y todos los botones de WhatsApp usan el número nuevo. Si borras una variable del `.env`, `pnpm dev` da error diciendo cuál falta.
 
-## Tarea 2 — Partir `index.astro` en componentes · rama `refactor/partir-index`
+## Tarea 3 — Partir `index.astro` en componentes · rama `refactor/partir-index`
 
 **Aprendes:** componentes, props, `<slot />`, separar datos de vista.
 
@@ -51,12 +46,13 @@ Después de `init`, revisa `src/styles/global.css`: shadcn agrega `@import "tail
 2. Mueve los íconos a `src/components/common/Icono.astro` (recibe `nombre` como prop).
 3. Saca cada `<section>` a `src/components/sections/` y el header y el footer a `src/components/layout/`.
 4. Deja `index.astro` cortito: el `Layout` y la lista de secciones.
+5. Agrega una sección `Galeria.astro` con las 5 fotos de `src/assets/galeria/` usando `<Image />` (ver [08-imagenes.md](./08-imagenes.md)). Es lo único nuevo que se ve en esta tarea.
 
-**Regla:** la página se tiene que ver **exactamente igual** que antes. Esto es un *refactor*: cambia cómo está organizado el código, no lo que se ve. Compara con capturas de antes.
+**Regla:** aparte de la galería, la página se tiene que ver **exactamente igual** que antes. Esto es un *refactor*: cambia cómo está organizado el código, no lo que se ve. Compara con capturas de antes.
 
 **Listo cuando:** `index.astro` tiene menos de 40 líneas y ningún componente pasa de ~150.
 
-## Tarea 3 — Navegación multipágina · rama `feat/navegacion`
+## Tarea 4 — Navegación multipágina · rama `feat/navegacion`
 
 **Aprendes:** rutas por archivos, accesibilidad de menús.
 
@@ -70,7 +66,7 @@ Después de `init`, revisa `src/styles/global.css`: shadcn agrega `@import "tail
 
 **Listo cuando:** puedes navegar las 4 páginas desde el menú en celular y en PC, y solo con el teclado (Tab, Enter, Esc).
 
-## Tarea 4 — Pasar los estilos a Tailwind · rama `style/tailwind-<seccion>` (varios PRs)
+## Tarea 5 — Pasar los estilos a Tailwind · rama `style/tailwind-<seccion>` (varios PRs)
 
 **Aprendes:** Tailwind, tokens de diseño, mobile first.
 
@@ -80,7 +76,7 @@ Después de `init`, revisa `src/styles/global.css`: shadcn agrega `@import "tail
 
 **Listo cuando:** `global.css` solo tiene el `@import`, `@theme`, estilos base y casi nada más.
 
-## Tarea 5 — Servicios con su propia página · rama `feat/paginas-servicios`
+## Tarea 6 — Servicios con su propia página · rama `feat/paginas-servicios`
 
 **Aprendes:** content collections, rutas dinámicas, `getStaticPaths`, SEO por página. **Es la tarea más importante.**
 
@@ -116,7 +112,7 @@ Después de `init`, revisa `src/styles/global.css`: shadcn agrega `@import "tail
 
 **Listo cuando:** `pnpm build` genera `dist/servicios/<slug>/index.html` para cada servicio, y en el código fuente de cada una hay un `og:title`, `og:description` y `og:image` distintos con URL completa.
 
-## Tarea 6 — Buscador de servicios (primera isla de Vue) · rama `feat/buscador-servicios`
+## Tarea 7 — Buscador de servicios (primera isla de Vue) · rama `feat/buscador-servicios`
 
 **Aprendes:** Vue (`ref`, `computed`, `v-model`, `v-for`), islas, `client:visible`.
 
@@ -137,11 +133,11 @@ El cliente escribe como habla ("forrar sillas", "esponja", "cabecero", "carro") 
 
 **Listo cuando:** escribir "tapizar carro", "cabesero" (mal escrito, debe salir algo o el botón de WhatsApp) y "SOFÁ" da resultados razonables, y el JS de la isla solo se descarga al bajar hasta el buscador (míralo en DevTools → Network).
 
-## Tarea 7 — Catálogo (muebles a la venta) · rama `feat/catalogo`
+## Tarea 8 — Catálogo (muebles a la venta) · rama `feat/catalogo`
 
 **Aprendes:** reutilizar lo de la tarea 5 en otra colección.
 
-1. Colección `catalogo` en `content.config.ts`: `titulo`, `descripcion`, `precio` (número), `moneda` (`z.enum(['CUP', 'USD', 'MLC'])`), `estado` (`z.enum(['disponible', 'reservado', 'vendido'])`), `fotos` (lista de `image()`), `medidas`, `tela`.
+1. Colección `catalogo` en `content.config.ts` (las fotos ya están en `src/assets/catalogo/` desde la Tarea 1): `titulo`, `descripcion`, `precio` (número), `moneda` (`z.enum(['CUP', 'USD', 'MLC'])`), `estado` (`z.enum(['disponible', 'reservado', 'vendido'])`), `fotos` (lista de `image()`), `medidas`, `tela`.
 2. `/catalogo`: los disponibles primero. Los vendidos se muestran apagados con la etiqueta "Vendido" (sirven de muestra del trabajo).
 3. `/catalogo/[slug]`: galería, precio, medidas y botón *"Me interesa"* que abre WhatsApp con el nombre del mueble y su URL en el mensaje.
 4. Cada mueble con su `og:image`: así el dueño comparte el enlace en grupos de WhatsApp y sale la foto.
@@ -149,7 +145,7 @@ El cliente escribe como habla ("forrar sillas", "esponja", "cabecero", "carro") 
 
 **Listo cuando:** compartir `/catalogo/<slug>` muestra la foto de ese mueble, y el mensaje de WhatsApp dice qué mueble es.
 
-## Tarea 8 — Contacto · rama `feat/contacto`
+## Tarea 9 — Contacto · rama `feat/contacto`
 
 **Aprendes:** formularios accesibles, una isla Vue con shadcn-vue.
 
@@ -161,20 +157,20 @@ El cliente escribe como habla ("forrar sillas", "esponja", "cabecero", "carro") 
 
 **Listo cuando:** llenas el formulario en el celular y se abre WhatsApp con un mensaje ordenado y legible.
 
-## Tarea 9 — Botón de WhatsApp siempre visible · rama `feat/whatsapp-flotante`
+## Tarea 10 — Botón de WhatsApp siempre visible · rama `feat/whatsapp-flotante`
 
 1. `src/components/layout/WhatsAppFlotante.astro` (sin Vue, no tiene estado): en el celular, una barra fija abajo; en PC, un botón redondo abajo a la derecha.
 2. Se pone una vez en el `Layout`, así sale en todas las páginas.
 3. En la página de un servicio o de un mueble, el mensaje menciona ese servicio o mueble (pásalo como prop desde el `Layout`).
 4. Que no tape el pie de página ni el contenido (deja espacio abajo).
 
-## Tarea 10 — Imágenes, sitemap y robots · rama `chore/imagenes-sitemap`
+## Tarea 11 — Imágenes y dominio · rama `chore/imagenes-dominio`
 
-1. Mueve las fotos de `public/img/` a `src/assets/` y usa `<Image />` de `astro:assets` con `alt` descriptivo y `width`.
-2. Instala el sitemap: `pnpm astro add sitemap`. Borra `public/sitemap.xml` (ahora se genera solo) y apunta `robots.txt` a `/sitemap-index.xml`.
+1. Cambia `public/img/taller.webp` por `src/assets/galeria/tela-sobre-espuma.jpg` y `public/img/sala.webp` por una foto de `src/assets/`. Borra `public/img/`. Todas las fotos con `<Image />` de `astro:assets`, `alt` descriptivo y `width`.
+2. El sitemap ya se genera solo (`@astrojs/sitemap`). Después de `pnpm build`, abre `dist/sitemap-0.xml` y comprueba que salen todas las páginas.
 3. Pon el dominio real en `site` de `astro.config.mjs` (pregúntale al revisor).
 
-## Tarea 11 — Revisión final · rama `chore/revision-final`
+## Tarea 12 — Revisión final · rama `chore/revision-final`
 
 1. Lighthouse (DevTools → Lighthouse, modo celular) en Inicio, un servicio, Catálogo y Contacto. Objetivo: 90+ en todo.
 2. Pasa por [04-prohibido.md](./04-prohibido.md) y [06-diseno.md](./06-diseno.md) completos.

@@ -46,6 +46,6 @@ Que un cliente **encuentre el servicio que busca** (en Google, en la web o por u
 | La estructura HTML común (head, SEO)    | `src/layouts/`                           |
 | Datos del negocio, menús, listas        | `src/data/*.ts`                          |
 | Textos de cada servicio / mueble en venta | `src/content/servicios/*.md`, `src/content/catalogo/*.md` |
-| Fotos que Astro optimiza                | `src/assets/`                            |
+| Fotos que Astro optimiza                | `src/assets/` (prompts y nombres en `docs/08-imagenes.md`) |
 | Archivos que se sirven tal cual         | `public/` (favicon, robots.txt, og.jpg)  |
 | Colores, fuentes, tamaños (tokens)      | `src/styles/global.css` dentro de `@theme` |

@@ -1,3 +1,55 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Colores de shadcn-vue apuntando a la paleta de la tapicería (no al gris por defecto) */
+:root {
+  --background: #fbf9f6;
+  --foreground: #2c2420;
+  --card: #ffffff;
+  --card-foreground: #2c2420;
+  --popover: #ffffff;
+  --popover-foreground: #2c2420;
+  --primary: #a85338;
+  --primary-foreground: #ffffff;
+  --secondary: #f4efea;
+  --secondary-foreground: #2c2420;
+  --muted: #f4efea;
+  --muted-foreground: #6d615b;
+  --accent: #637a67;
+  --accent-foreground: #ffffff;
+  --destructive: #b3261e;
+  --border: #e2d9d0;
+  --input: #e2d9d0;
+  --ring: #a85338;
+  --radius: 0.6rem;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/* Estilos de la página actual: se migran a Tailwind en la Tarea 5 */
 :root {
   --canvas: #fbf9f6;
   --lino: #f4efea;
