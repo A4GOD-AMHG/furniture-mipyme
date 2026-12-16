@@ -204,7 +204,7 @@ Si pones un componente Vue **sin** `client:*`, se ve pero los botones no hacen n
 
 shadcn-vue **no es una librería que se instala entera**: es un comando que **copia** el código de un componente (botón, acordeón, diálogo…) dentro de `src/components/ui/`. El código es tuyo y lo puedes leer.
 
-Ya está configurado (`components.json`, el alias `@/*` en `tsconfig.json`; `src/lib/utils.ts` y los colores los crea `shadcn-vue init` en la Tarea 0). Para agregar un componente:
+Ya está configurado: `components.json`, el alias `@/*` en `tsconfig.json`, `src/lib/utils.ts` (la función `cn`) y los colores en `global.css`. Para agregar un componente:
 
 ```bash
 pnpm dlx shadcn-vue@latest add accordion

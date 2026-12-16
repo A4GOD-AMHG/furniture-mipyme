@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tapiceriatulipan.com/sitemap.xml
+Sitemap: https://tapiceriatulipan.com/sitemap-index.xml

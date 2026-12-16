@@ -9,6 +9,15 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^5.14.0"
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vue": "^7.1.7",
+    "@lucide/vue": "^1.92.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.2",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.5.0",
+    "vue": "^3.5.47"
   }
 }
