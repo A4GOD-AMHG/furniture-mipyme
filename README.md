@@ -18,6 +18,7 @@ pnpm build      # antes de cada Pull Request
 5. [Variables de entorno y SEO para WhatsApp](docs/05-env-y-seo.md)
 6. [Diseño](docs/06-diseno.md)
 7. [Hoja de ruta: tareas en orden](docs/07-hoja-de-ruta.md)
+8. [Imágenes: prompts para ChatGPT y dónde ponerlas](docs/08-imagenes.md)
 
 Reglas para el agente de IA: [AGENTS.md](AGENTS.md).
 
