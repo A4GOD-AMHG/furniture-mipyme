@@ -36,28 +36,83 @@ Nombres de rama: minúsculas, guiones, sin tildes ni espacios. Empiezan por el t
 
 ### 2. Trabajar y hacer commits pequeños
 
-Un commit = un cambio que se explica en una frase. Haz commit cada vez que algo funciona, no al final del día.
+Un commit = un cambio que se explica en una frase (en inglés, ver abajo). Haz commit cada vez que algo funciona, no al final del día.
 
 ```bash
 git status                 # ¿qué archivos cambié?
 git diff                   # ¿qué líneas cambié? (sal con la tecla q)
 git add src/components/Header.astro    # agrega archivos concretos
-git commit -m "feat(header): separar el header en su propio componente"
+git commit -m "refactor(header): extract header into its own component"
 ```
 
-**Formato del mensaje** (se llama *Conventional Commits*):
+### Los mensajes de commit: en inglés y con Conventional Commits
+
+Los commits se escriben **en inglés**. Es el idioma de casi todos los proyectos del mundo y así te acostumbras desde el principio. (El código del negocio, los textos de la web y las URLs siguen en español; solo los commits van en inglés.)
+
+El formato se llama **Conventional Commits**:
 
 ```
-tipo(dónde): qué hiciste, en minúscula y en presente
+type(scope): short description
 ```
 
-- ✅ `feat(servicios): agregar página de cada servicio`
-- ✅ `fix(whatsapp): codificar el texto del mensaje en la URL`
-- ✅ `style(hero): usar colores del tema en el botón`
-- ❌ `cambios`
-- ❌ `arreglos varios`
-- ❌ `AMATEUR`
-- ❌ `subo toda la web` (con 5000 líneas dentro)
+- **type**: qué clase de cambio es (tabla de abajo).
+- **scope** (opcional): qué parte tocaste, en una palabra: `header`, `services`, `catalog`, `contact`, `whatsapp`, `seo`, `deps`.
+- **description**: qué hace el commit.
+
+| type       | Cuándo se usa                                                     | Ejemplo                                                   |
+| ---------- | ----------------------------------------------------------------- | --------------------------------------------------------- |
+| `feat`     | Algo nuevo que el usuario ve o usa                                | `feat(services): add a page for each service`             |
+| `fix`      | Arreglar algo que estaba roto                                     | `fix(whatsapp): encode message text in the link`          |
+| `refactor` | Reorganizar código sin cambiar lo que se ve ni lo que hace        | `refactor(home): split index page into section components`|
+| `style`    | Solo diseño o CSS, sin cambiar la lógica                          | `style(hero): use theme colors on the call-to-action`     |
+| `docs`     | Solo documentación (README, `docs/`)                              | `docs(readme): add setup steps`                           |
+| `chore`    | Mantenimiento: configuración, dependencias, archivos sueltos      | `chore(deps): add tailwind and vue integrations`          |
+| `perf`     | Hacer la web más rápida                                           | `perf(images): serve hero photo as optimized webp`        |
+| `build`    | Cambios en cómo se construye el proyecto (`astro.config.mjs`)    | `build: enable sitemap generation`                        |
+| `ci`       | Automatizaciones de GitHub Actions                                | `ci: run build on pull requests`                          |
+| `test`     | Agregar o arreglar pruebas                                        | `test(search): cover accent-insensitive matching`         |
+| `revert`   | Deshacer un commit anterior                                       | `revert: feat(services): add a page for each service`     |
+
+**Reglas de la descripción:**
+
+1. **Modo imperativo**, como una orden: `add`, `fix`, `remove`, `update`, `move`, `rename`. Truco: la frase *"If applied, this commit will ___"* tiene que tener sentido.
+   - ✅ `add`  ❌ `added`  ❌ `adding`  ❌ `adds`
+2. **Minúscula** al empezar y **sin punto** al final.
+3. **Máximo ~72 caracteres** en la primera línea.
+4. **Un commit = un cambio.** Si necesitas escribir "and" para describirlo, probablemente son dos commits.
+5. Di **qué** cambia, no **cómo** te sentías: nada de `final version`, `now yes`, `oops`.
+
+**Buenos:**
+
+- ✅ `feat(catalog): show sold items with a "sold" badge`
+- ✅ `fix(nav): close mobile menu when pressing escape`
+- ✅ `refactor(data): move faqs to src/data/faqs.ts`
+- ✅ `chore(env): add WHATSAPP_NUMBER to env schema`
+- ✅ `docs: explain how to run the project locally`
+
+**Malos:**
+
+- ❌ `cambios` → en español y no dice nada
+- ❌ `fix` → ¿arreglaste qué?
+- ❌ `Added new stuff.` → pasado, mayúscula, punto y "stuff"
+- ❌ `update index.astro` → dice el archivo, no qué cambió
+- ❌ `feat: add header, fix footer and change colors` → son tres commits
+- ❌ `AMATEUR` / `wip` / `asdf`
+- ❌ `add whole website` (con 5000 líneas dentro)
+
+**Cuerpo del mensaje (opcional).** Si el *porqué* no es obvio, agrega un párrafo explicándolo. Deja una línea en blanco después del título:
+
+```bash
+git commit -m "fix(seo): use jpg for og:image" -m "WhatsApp does not always render webp previews, so shared links showed no photo."
+```
+
+**Cambio que rompe algo** (por ejemplo, renombrar una variable del `.env`): pon `!` después del type y explícalo:
+
+```bash
+git commit -m "chore(env)!: rename PHONE to WHATSAPP_NUMBER" -m "BREAKING CHANGE: update your .env file."
+```
+
+**El título del PR** sigue el mismo formato: `feat(services): add service pages with whatsapp previews`.
 
 > **NO** uses `git add .` a ciegas. Mira antes `git status`: si aparece `.env`, `dist/` o `node_modules/`, algo está mal en el `.gitignore`. Pregunta.
 

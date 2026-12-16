@@ -31,6 +31,7 @@ Que un cliente **encuentre el servicio que busca** (en Google, en la web o por u
 - **Nunca** subas `.env`. Si agregas una variable, va en `.env`, en `.env.example` y en `env.schema` de `astro.config.mjs`.
 - **Nunca** agregues una dependencia sin explicar para qué sirve y por qué no basta con lo que ya hay.
 - **Nunca** uses Vue para algo que no tiene interacción. Si no hay estado ni eventos, es un componente `.astro`.
+- Los mensajes de commit y los títulos de PR van **en inglés** con Conventional Commits (`feat`, `fix`, `refactor`, `style`, `docs`, `chore`…), en imperativo, minúscula, sin punto. Ver `docs/02-flujo-git.md`. El código del negocio, los textos de la web y las URLs siguen en español.
 - **Nunca** dejes `console.log`, código comentado ni archivos sin usar en un commit.
 - **Nunca** pongas el número de WhatsApp, el nombre del sitio o los créditos escritos a mano en un componente: salen de `astro:env` o de `src/data/`.
 - Antes de decir "listo", corre `pnpm build` y confirma que termina sin errores.

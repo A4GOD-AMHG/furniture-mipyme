@@ -269,14 +269,15 @@ Dentro del sitio siempre `<a href="/servicios">` o `<a href="/#preguntas">`. Nad
 
 ## Git
 
-### 30. NO hagas commits que no dicen nada ni un commit con toda la web
+### 30. NO hagas commits en español, que no dicen nada o con toda la web
 
 Ver [02-flujo-git.md](./02-flujo-git.md).
 
 ```bash
-❌ git commit -m "cambios"
-❌ git commit -am "subo toda la web"      # +6000 líneas
-✅ git commit -m "feat(servicios): agregar página de cada servicio"
+❌ git commit -m "cambios"               # en español y no dice nada
+❌ git commit -m "Added stuff."          # pasado, mayúscula, punto, vago
+❌ git commit -am "add whole website"    # +6000 líneas en un commit
+✅ git commit -m "feat(services): add a page for each service"
 ```
 
 Y siempre el **mismo** `user.email` en todos tus PCs.
