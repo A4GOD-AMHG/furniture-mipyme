@@ -49,3 +49,38 @@ Que un cliente **encuentre el servicio que busca** (en Google, en la web o por u
 | Fotos que Astro optimiza                | `src/assets/` (prompts y nombres en `docs/08-imagenes.md`) |
 | Archivos que se sirven tal cual         | `public/` (favicon, robots.txt, og.jpg)  |
 | Colores, fuentes, tamaños (tokens)      | `src/styles/global.css` dentro de `@theme` |
+
+## Mantener el repo limpio (al terminar cada tarea)
+
+La meta es que, cuando la web esté terminada, `docs/` solo tenga las reglas que siguen vigentes y este archivo describa el proyecto completo (lo que sirve un `AGENTS.md` de toda la vida). Por eso, **en el mismo PR de cada tarea**, en un commit aparte (`docs: update agents.md after <tarea>`):
+
+1. **Borra de `docs/07-hoja-de-ruta.md` la sección de la tarea terminada.**
+2. **Borra las guías que ya cumplieron su función** y quita sus enlaces del `README.md` y de este archivo. Por ejemplo, `docs/08-imagenes.md` después de la Tarea 1, o `docs/01-empezar.md` cuando todo está instalado.
+3. **No borres las reglas permanentes**: `02-flujo-git.md`, `03-estructura-y-sintaxis.md`, `04-prohibido.md`, `05-env-y-seo.md` y `06-diseno.md`. Si algo cambia, actualízalas.
+4. **Anota en "Estado del proyecto"** (abajo) lo que quedó hecho: páginas, componentes, colecciones, decisiones y convenciones nuevas. Escribe hechos cortos, no un diario.
+
+Explícale al estudiante por qué se hace: la documentación vieja que ya no es verdad confunde más que no tener documentación.
+
+## Estado del proyecto
+
+### Hecho
+
+- **Tarea 0, stack instalado:** Astro 7.5, Vue 3.5 (`@astrojs/vue`), Tailwind CSS 4.3 (`@tailwindcss/vite`) y `@astrojs/sitemap`, que genera `sitemap-index.xml` solo, al que apunta `public/robots.txt`. Base de shadcn-vue: `components.json`, `src/lib/utils.ts` (`cn`), alias `@/*` y los colores de shadcn en `global.css`, apuntando a la paleta de la tapicería.
+- **Repo:** `main` y `development` protegidas (todo entra por PR; `main` requiere la aprobación del dueño por `CODEOWNERS`). Hay una plantilla de PR en `.github/`.
+- **`.env`:** las variables `SITE_TITLE`, `AUTHOR_GITHUB_USER`, `AUTHOR_GITHUB_URL` y `WHATSAPP_NUMBER` existen en `.env.example`, pero todavía **no** están conectadas al código (Tarea 2).
+
+### Cómo está el código ahora
+
+- Hay una sola página, `src/pages/index.astro` (~370 líneas), con todo adentro. Se parte en componentes en la Tarea 3.
+- Los datos del negocio están en `src/data/negocio.ts`.
+- `src/layouts/Layout.astro` tiene SEO, Open Graph, JSON-LD de negocio local y FAQ. **Consérvalo** al mover cosas.
+- Los estilos están en CSS normal en `src/styles/global.css`. Se pasan a Tailwind en la Tarea 5.
+
+### Comandos
+
+| Comando                | Qué hace                                                        |
+| ---------------------- | --------------------------------------------------------------- |
+| `pnpm dev`             | Servidor de desarrollo en http://localhost:4321                 |
+| `pnpm astro dev stop`  | Apaga el servidor si quedó corriendo en segundo plano (Astro 7) |
+| `pnpm build`           | Construye la web en `dist/`. Debe pasar antes de cada PR        |
+| `pnpm preview`         | Sirve lo que hay en `dist/` para probar el build                |
