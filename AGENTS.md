@@ -66,9 +66,13 @@ Explícale al estudiante por qué se hace: la documentación vieja que ya no es 
 ### Hecho
 
 - **Tarea 0, stack instalado:** Astro 7.5, Vue 3.5 (`@astrojs/vue`), Tailwind CSS 4.3 (`@tailwindcss/vite`) y `@astrojs/sitemap`, que genera `sitemap-index.xml` solo, al que apunta `public/robots.txt`. Base de shadcn-vue: `components.json`, `src/lib/utils.ts` (`cn`), alias `@/*` y los colores de shadcn en `global.css`, apuntando a la paleta de la tapicería.
-- **Tarea 1, imágenes provisionales:** 9 ilustraciones JPG en `src/assets/galeria/` (5) y `src/assets/catalogo/` (4), cada una de menos de 500 KB. Son provisionales hasta que el taller pase fotos reales y todavía no se usan en el código (la galería llega en la Tarea 3 y el catálogo en la 8).
+- **Tarea 1, imágenes:** 9 fotos realistas generadas con ChatGPT, en JPG de calidad 82 (originales de 150 a 370 KB): 5 en `src/assets/galeria/` y 4 en `src/assets/catalogo/`. Astro genera las versiones AVIF/WebP al construir la web, así que **no** las conviertas a mano ni las muevas a `public/`. Son provisionales hasta que el taller pase fotos reales (se reemplazan con el mismo nombre). Todavía no se usan en el código: la galería llega en la Tarea 3 y el catálogo en la 8.
 - **Repo:** `main` y `development` protegidas (todo entra por PR; `main` requiere la aprobación del dueño por `CODEOWNERS`). Hay una plantilla de PR en `.github/`.
 - **`.env`:** las variables `SITE_TITLE`, `AUTHOR_GITHUB_USER`, `AUTHOR_GITHUB_URL` y `WHATSAPP_NUMBER` existen en `.env.example`, pero todavía **no** están conectadas al código (Tarea 2).
+
+### Siguiente
+
+**Tarea 2: conectar el `.env`** (rama `feat/variables-entorno`). Los pasos están en `docs/07-hoja-de-ruta.md` y el detalle en `docs/05-env-y-seo.md`. Antes de empezar: `git switch development && git pull && pnpm install`.
 
 ### Cómo está el código ahora
 
