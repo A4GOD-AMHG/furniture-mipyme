@@ -46,7 +46,7 @@ Que un cliente **encuentre el servicio que busca** (en Google, en la web o por u
 | La estructura HTML común (head, SEO)    | `src/layouts/`                           |
 | Datos del negocio, menús, listas        | `src/data/*.ts`                          |
 | Textos de cada servicio / mueble en venta | `src/content/servicios/*.md`, `src/content/catalogo/*.md` |
-| Fotos que Astro optimiza                | `src/assets/` (prompts y nombres en `docs/08-imagenes.md`) |
+| Fotos que Astro optimiza                | `src/assets/` (`galeria/` y `catalogo/` tienen imágenes provisionales) |
 | Archivos que se sirven tal cual         | `public/` (favicon, robots.txt, og.jpg)  |
 | Colores, fuentes, tamaños (tokens)      | `src/styles/global.css` dentro de `@theme` |
 
@@ -55,7 +55,7 @@ Que un cliente **encuentre el servicio que busca** (en Google, en la web o por u
 La meta es que, cuando la web esté terminada, `docs/` solo tenga las reglas que siguen vigentes y este archivo describa el proyecto completo (lo que sirve un `AGENTS.md` de toda la vida). Por eso, **en el mismo PR de cada tarea**, en un commit aparte (`docs: update agents.md after <tarea>`):
 
 1. **Borra de `docs/07-hoja-de-ruta.md` la sección de la tarea terminada.**
-2. **Borra las guías que ya cumplieron su función** y quita sus enlaces del `README.md` y de este archivo. Por ejemplo, `docs/08-imagenes.md` después de la Tarea 1, o `docs/01-empezar.md` cuando todo está instalado.
+2. **Borra las guías que ya cumplieron su función** y quita sus enlaces del `README.md` y de este archivo. Por ejemplo, `docs/01-empezar.md` cuando todo está instalado.
 3. **No borres las reglas permanentes**: `02-flujo-git.md`, `03-estructura-y-sintaxis.md`, `04-prohibido.md`, `05-env-y-seo.md` y `06-diseno.md`. Si algo cambia, actualízalas.
 4. **Anota en "Estado del proyecto"** (abajo) lo que quedó hecho: páginas, componentes, colecciones, decisiones y convenciones nuevas. Escribe hechos cortos, no un diario.
 
@@ -66,8 +66,13 @@ Explícale al estudiante por qué se hace: la documentación vieja que ya no es 
 ### Hecho
 
 - **Tarea 0, stack instalado:** Astro 7.5, Vue 3.5 (`@astrojs/vue`), Tailwind CSS 4.3 (`@tailwindcss/vite`) y `@astrojs/sitemap`, que genera `sitemap-index.xml` solo, al que apunta `public/robots.txt`. Base de shadcn-vue: `components.json`, `src/lib/utils.ts` (`cn`), alias `@/*` y los colores de shadcn en `global.css`, apuntando a la paleta de la tapicería.
+- **Tarea 1, imágenes:** 9 fotos realistas generadas con ChatGPT, en JPG de calidad 82 (originales de 150 a 370 KB): 5 en `src/assets/galeria/` y 4 en `src/assets/catalogo/`. Astro genera las versiones AVIF/WebP al construir la web, así que **no** las conviertas a mano ni las muevas a `public/`. Son provisionales hasta que el taller pase fotos reales (se reemplazan con el mismo nombre). Todavía no se usan en el código: la galería llega en la Tarea 3 y el catálogo en la 8.
 - **Repo:** `main` y `development` protegidas (todo entra por PR; `main` requiere la aprobación del dueño por `CODEOWNERS`). Hay una plantilla de PR en `.github/`.
 - **`.env`:** las variables `SITE_TITLE`, `AUTHOR_GITHUB_USER`, `AUTHOR_GITHUB_URL` y `WHATSAPP_NUMBER` existen en `.env.example`, pero todavía **no** están conectadas al código (Tarea 2).
+
+### Siguiente
+
+**Tarea 2: conectar el `.env`** (rama `feat/variables-entorno`). Los pasos están en `docs/07-hoja-de-ruta.md` y el detalle en `docs/05-env-y-seo.md`. Antes de empezar: `git switch development && git pull && pnpm install`.
 
 ### Cómo está el código ahora
 
