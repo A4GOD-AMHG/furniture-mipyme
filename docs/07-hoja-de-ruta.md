@@ -14,18 +14,6 @@ Ya están instalados, en su última versión: Astro, Vue (`@astrojs/vue`), Tailw
 
 Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
 
-## Tarea 1 — Generar las imágenes con ChatGPT · rama `chore/imagenes`
-
-**Aprendes:** el flujo completo de Git (rama → commit → push → PR) sin tocar código todavía, y cómo se manejan las imágenes en una web.
-
-1. Sigue **[08-imagenes.md](./08-imagenes.md)** paso a paso: genera las 9 imágenes en ChatGPT, comprímelas con Squoosh y guárdalas con el nombre y la carpeta exactos de la tabla.
-2. Haz **un commit por grupo**, en inglés:
-   - `chore(images): add workshop gallery photos`
-   - `chore(images): add catalog sofa photos`
-3. Todavía no las uses en el código: eso viene en las tareas siguientes (galería en la 3 y la 6, catálogo en la 8).
-
-**Listo cuando:** están las 9 en `src/assets/galeria/` y `src/assets/catalogo/`, cada una pesa menos de 500 KB y pasa la lista de revisión de [08-imagenes.md](./08-imagenes.md).
-
 ## Tarea 2 — Conectar el `.env` · rama `feat/variables-entorno`
 
 **Aprendes:** variables de entorno, `astro:env`, importar módulos.
@@ -46,7 +34,7 @@ Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
 2. Mueve los íconos a `src/components/common/Icono.astro` (recibe `nombre` como prop).
 3. Saca cada `<section>` a `src/components/sections/` y el header y el footer a `src/components/layout/`.
 4. Deja `index.astro` cortito: el `Layout` y la lista de secciones.
-5. Agrega una sección `Galeria.astro` con las 5 fotos de `src/assets/galeria/` usando `<Image />` (ver [08-imagenes.md](./08-imagenes.md)). Es lo único nuevo que se ve en esta tarea.
+5. Agrega una sección `Galeria.astro` con las 5 fotos de `src/assets/galeria/` usando `<Image />`. Es lo único nuevo que se ve en esta tarea.
 
 **Regla:** aparte de la galería, la página se tiene que ver **exactamente igual** que antes. Esto es un *refactor*: cambia cómo está organizado el código, no lo que se ve. Compara con capturas de antes.
 
