@@ -1,0 +1,32 @@
+---
+import Icono from '../common/Icono.astro';
+import { negocio } from '../../data/negocio';
+import { servicios } from '../../data/servicios';
+---
+
+<section id="contacto" class="sec contacto">
+  <div class="wrap split">
+    <div class="reveal">
+      <p class="eyebrow light">Contacto</p>
+      <h2>¿Tu sala necesita un cambio?</h2>
+      <p>Cuéntanos qué mueble tienes y te respondemos por WhatsApp con un presupuesto. Sin compromiso.</p>
+      <ul class="contact-list">
+        <li><Icono nombre="phone" /><a href={`tel:${negocio.telefono.replace(/\s/g, '')}`}>{negocio.telefono}</a></li>
+        <li><Icono nombre="pin" />{negocio.direccion}, {negocio.ciudad}</li>
+        <li><Icono nombre="clock" />{negocio.horario}</li>
+      </ul>
+    </div>
+    <form id="form" class="card form reveal">
+      <h3>Agenda una visita</h3>
+      <label>Nombre<input name="nombre" required autocomplete="name" /></label>
+      <label>¿Qué necesitas?
+        <select name="servicio">
+          {servicios.map((s) => <option>{s.t}</option>)}
+        </select>
+      </label>
+      <label>Reparto / dirección<input name="zona" placeholder="Ej: Punta Gorda" autocomplete="street-address" /></label>
+      <label>Detalles<textarea name="msg" rows="3" placeholder="Ej: sofá de 3 plazas y 2 butacones, quiero cambiar la espuma"></textarea></label>
+      <button class="btn btn-wa" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>

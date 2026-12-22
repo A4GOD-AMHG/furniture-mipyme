@@ -1,0 +1,21 @@
+---
+import { opiniones } from '../../data/opiniones';
+---
+
+<section class="sec">
+  <div class="wrap">
+    <header class="sec-h reveal">
+      <p class="eyebrow">Clientes</p>
+      <h2>Lo que dicen en Cienfuegos</h2>
+    </header>
+    <div class="grid3">
+      {opiniones.map((o) => (
+        <figure class="card quote reveal">
+          <p class="stars" aria-label="5 de 5 estrellas">★★★★★</p>
+          <blockquote>“{o.t}”</blockquote>
+          <figcaption><b>{o.n}</b> · {o.z}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

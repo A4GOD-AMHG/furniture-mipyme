@@ -1,0 +1,40 @@
+---
+import Icono from '../common/Icono.astro';
+import { negocio } from '../../data/negocio';
+---
+
+<section id="ubicacion" class="sec ubic">
+  <div class="wrap">
+    <header class="sec-h reveal">
+      <p class="eyebrow">Ubicación</p>
+      <h2>Estamos en el reparto Tulipán</h2>
+      <p>Pasa el cursor (o toca) el marcador para ver nuestra tarjeta.</p>
+    </header>
+    <div class="map-grid">
+      <div id="map" class="reveal" role="region" aria-label={`Mapa: ${negocio.nombre} en ${negocio.direccion}, ${negocio.ciudad}`}></div>
+      <aside class="reveal">
+        <div id="tarjeta" class="tarjeta">
+          <div class="t-front">
+            <div class="t-logo"><img src="/favicon.svg" width="40" height="40" alt="" /></div>
+            <div>
+              <p class="t-name">{negocio.nombre}</p>
+              <p class="t-sub">{negocio.eslogan}</p>
+            </div>
+          </div>
+          <ul class="t-data">
+            <li><Icono nombre="phone" />{negocio.telefono}</li>
+            <li><Icono nombre="pin" />{negocio.direccion}, {negocio.ciudad}</li>
+            <li><Icono nombre="clock" />{negocio.horario}</li>
+          </ul>
+          <p class="t-foot">Panchos · Retapizado · Cabeceros · Fundas</p>
+        </div>
+        <div class="map-actions">
+          <button type="button" class="btn btn-line" id="print-card">
+            <Icono nombre="print" /> Imprimir tarjeta
+          </button>
+          <a class="btn btn-line" href={`https://www.google.com/maps/dir/?api=1&destination=${negocio.lat},${negocio.lng}`} target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

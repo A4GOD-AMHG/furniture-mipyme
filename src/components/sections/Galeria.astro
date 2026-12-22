@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import costura from '../../assets/galeria/costura-a-mano.jpg';
+import tela from '../../assets/galeria/tela-sobre-espuma.jpg';
+import corte from '../../assets/galeria/corte-de-tela.jpg';
+import vivo from '../../assets/galeria/vivo-cojin.jpg';
+import espuma from '../../assets/galeria/espuma-y-cinchas.jpg';
+
+const fotos = [
+  { imagen: costura, alt: 'Manos de tapicero cosiendo a mano el borde de un cojín de lino' },
+  { imagen: tela, alt: 'Manos estirando tela gris azulada sobre la espuma del brazo de un sofá' },
+  { imagen: corte, alt: 'Manos cortando tela terracota con tijeras grandes sobre una mesa de madera' },
+  { imagen: vivo, alt: 'Detalle del vivo de un cojín terracota con puntadas a mano' },
+  { imagen: espuma, alt: 'Bloque de espuma amarilla nueva sobre las cinchas de un asiento de madera' },
+];
+---
+
+<section id="galeria" class="sec galeria">
+  <div class="wrap">
+    <header class="sec-h reveal">
+      <p class="eyebrow">Galería</p>
+      <h2>El taller, por dentro</h2>
+      <p>Costura a mano, corte de tela y espuma nueva: así se trabaja cada mueble.</p>
+    </header>
+    <div class="galeria-grid">
+      {fotos.map((foto) => (
+        <figure class="galeria-item reveal">
+          <Image src={foto.imagen} alt={foto.alt} width={900} loading="lazy" />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

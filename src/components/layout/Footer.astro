@@ -1,0 +1,18 @@
+---
+import { AUTHOR_GITHUB_URL, AUTHOR_GITHUB_USER } from 'astro:env/client';
+import { negocio } from '../../data/negocio';
+---
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>{negocio.nombre}</b> · Tapicería y panchos a medida · {negocio.direccion}, {negocio.ciudad}, Cuba</p>
+    <p>
+      <a href={negocio.instagram} target="_blank" rel="noopener">Instagram</a> ·
+      <a href={negocio.facebook} target="_blank" rel="noopener">Facebook</a> ·
+      © {new Date().getFullYear()}
+    </p>
+    <p>
+      Web hecha por <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener">@{AUTHOR_GITHUB_USER}</a>
+    </p>
+  </div>
+</footer>

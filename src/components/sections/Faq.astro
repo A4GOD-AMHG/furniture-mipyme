@@ -1,0 +1,18 @@
+---
+import { faqs } from '../../data/faqs';
+---
+
+<section id="faq" class="sec">
+  <div class="wrap narrow">
+    <header class="sec-h reveal">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Lo que más nos preguntan</h2>
+    </header>
+    {faqs.map((f) => (
+      <details class="faq reveal">
+        <summary>{f.q}</summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

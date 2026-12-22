@@ -1,0 +1,26 @@
+---
+import Icono from '../common/Icono.astro';
+import { pasos } from '../../data/pasos';
+---
+
+<section class="sec oficio">
+  <div class="wrap split">
+    <figure class="reveal">
+      <img src="/img/taller.webp" width="1400" height="1045" alt="Tapicero grapando tela azul en el brazo de un butacón en el taller" loading="lazy" />
+    </figure>
+    <div class="reveal">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Del armazón viejo al pancho más cómodo de la casa</h2>
+      <ol class="steps">
+        {pasos.map((p, i) => (
+          <li><span>{String(i + 1).padStart(2, '0')}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>
+        ))}
+      </ol>
+      <ul class="badges">
+        <li><Icono nombre="shield" />Garantía en costuras</li>
+        <li><Icono nombre="ruler" />Medición gratis</li>
+        <li><Icono nombre="truck" />Recogida y entrega</li>
+      </ul>
+    </div>
+  </div>
+</section>

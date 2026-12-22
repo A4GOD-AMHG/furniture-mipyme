@@ -1,0 +1,31 @@
+---
+import Icono from '../common/Icono.astro';
+import { productos } from '../../data/productos';
+import { linkWhatsApp } from '../../lib/whatsapp';
+---
+
+<section id="trabajos" class="sec">
+  <div class="wrap">
+    <header class="sec-h reveal">
+      <p class="eyebrow">Productos y ejemplos</p>
+      <h2>Modelos que puedes encargar</h2>
+      <p>Sobre tu mueble o con estructura nueva de madera dura. Todos se hacen a la medida.</p>
+    </header>
+    <div class="grid3">
+      {productos.map((p) => (
+        <article class="card prod reveal">
+          <div class={`prod-img ${p.sw}`}>
+            <span class="tag">{p.tag}</span>
+            <Icono nombre="sofa" />
+          </div>
+          <div class="prod-body">
+            <p class="tela"><span class={`chip ${p.sw}`}></span>{p.tela}</p>
+            <h3>{p.t}</h3>
+            <p>{p.d}</p>
+            <a class="btn btn-line" href={linkWhatsApp(`Hola, quiero cotizar: ${p.t} en ${p.tela.toLowerCase()}.`)} target="_blank" rel="noopener">Pedir precio</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

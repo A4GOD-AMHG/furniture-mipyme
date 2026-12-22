@@ -1,0 +1,21 @@
+---
+import { negocio } from '../../data/negocio';
+import { linkWhatsApp } from '../../lib/whatsapp';
+---
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="#inicio" class="brand" aria-label={`${negocio.nombre}, inicio`}>
+      <img src="/favicon.svg" width="36" height="36" alt="" />
+      <span><b>{negocio.nombre}</b><small>Cienfuegos · Cuba</small></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#trabajos">Trabajos</a>
+      <a href="#telas">Telas</a>
+      <a href="#ubicacion">Ubicación</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn btn-wa sm" href={linkWhatsApp('Hola, quiero un presupuesto de tapicería.')} target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>

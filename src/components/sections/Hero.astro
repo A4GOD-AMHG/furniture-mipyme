@@ -1,0 +1,41 @@
+---
+import { linkWhatsApp } from '../../lib/whatsapp';
+---
+
+<section id="inicio" class="hero">
+  <div class="wrap hero-in">
+    <div class="hero-txt reveal">
+      <p class="eyebrow">Taller de tapicería · Reparto Tulipán</p>
+      <h1>Tus muebles, <em>como nuevos</em>.<br />Panchos hechos a mano en Cienfuegos.</h1>
+      <p class="lead">
+        Fabricamos y forramos juegos de panchos, sofás y butacones con espuma de alta densidad,
+        costura reforzada y telas pensadas para el calor y la humedad de la Perla del Sur.
+      </p>
+      <div class="cta">
+        <a class="btn btn-wa" href={linkWhatsApp('Hola, quiero cotizar el forrado de un mueble. Les envío fotos.')} target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>
+          Cotizar por WhatsApp
+        </a>
+        <a class="btn btn-ghost" href="#trabajos">Ver trabajos</a>
+      </div>
+      <ul class="stats">
+        <li><b>+10</b><span>años de oficio</span></li>
+        <li><b>+500</b><span>muebles forrados</span></li>
+        <li><b>24 h</b><span>respuesta de presupuesto</span></li>
+      </ul>
+    </div>
+    <figure class="hero-img reveal">
+      <img src="/img/sala.webp" width="1600" height="893" alt="Sala con juego de panchos tapizado en tela beige y cojines de colores" fetchpriority="high" />
+      <figcaption>
+        <span class="dot"></span> Visitas a domicilio en toda la ciudad de Cienfuegos
+      </figcaption>
+    </figure>
+  </div>
+  <div class="marquee" aria-hidden="true">
+    <div>
+      {[0, 1].map(() => (
+        <span>Juegos de panchos ✦ Retapizado ✦ Cabeceros capitoné ✦ Fundas lavables ✦ Butacones ✦ Tapicería de autos ✦ Cambio de espuma ✦ Sillas de comedor ✦ </span>
+      ))}
+    </div>
+  </div>
+</section>

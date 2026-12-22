@@ -1,0 +1,18 @@
+---
+import { telas } from '../../data/telas';
+---
+
+<section id="telas" class="sec telas">
+  <div class="wrap">
+    <header class="sec-h reveal">
+      <p class="eyebrow">Muestrario</p>
+      <h2>Telas para el clima de Cuba</h2>
+      <p>Te llevamos las muestras a casa para que las toques y las veas con la luz de tu sala.</p>
+    </header>
+    <ul class="swatches">
+      {telas.map((t) => (
+        <li class="reveal"><span class={`swatch ${t.sw}`}></span><b>{t.n}</b><small>{t.d}</small></li>
+      ))}
+    </ul>
+  </div>
+</section>
