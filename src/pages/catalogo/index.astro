@@ -1,0 +1,21 @@
+---
+import { SITE_TITLE } from 'astro:env/client';
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/layout/Header.astro';
+import Footer from '../../components/layout/Footer.astro';
+import WhatsAppFlotante from '../../components/layout/WhatsAppFlotante.astro';
+
+const title = `Catálogo de muebles a la venta | ${SITE_TITLE}`;
+const description = 'Sofás, butacones y esquinero tapizados a mano en Cienfuegos. Mira los muebles disponibles y escríbenos por WhatsApp.';
+---
+
+<Layout title={title} description={description}>
+  <Header />
+  <main id="contenido" class="wrap sec">
+    <p class="eyebrow">Catálogo</p>
+    <h1>Muebles a la venta</h1>
+    <p class="lead">En construcción. Aquí vas a encontrar los muebles disponibles, con fotos, medidas y precio.</p>
+  </main>
+  <Footer />
+  <WhatsAppFlotante />
+</Layout>

@@ -1,11 +1,19 @@
 ---
 import { AUTHOR_GITHUB_URL, AUTHOR_GITHUB_USER } from 'astro:env/client';
+import { navegacion } from '../../data/navegacion';
 import { negocio } from '../../data/negocio';
+
+const rutaActual = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
 <footer class="foot">
   <div class="wrap foot-in">
     <p><b>{negocio.nombre}</b> · Tapicería y panchos a medida · {negocio.direccion}, {negocio.ciudad}, Cuba</p>
+    <nav class="foot-nav" aria-label="Pie de página">
+      {navegacion.map((enlace) => (
+        <a href={enlace.href} aria-current={rutaActual === enlace.href ? 'page' : undefined}>{enlace.texto}</a>
+      ))}
+    </nav>
     <p>
       <a href={negocio.instagram} target="_blank" rel="noopener">Instagram</a> ·
       <a href={negocio.facebook} target="_blank" rel="noopener">Facebook</a> ·

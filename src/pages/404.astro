@@ -1,0 +1,26 @@
+---
+import { SITE_TITLE } from 'astro:env/client';
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppFlotante from '../components/layout/WhatsAppFlotante.astro';
+import { linkWhatsApp } from '../lib/whatsapp';
+
+const title = `Página no encontrada | ${SITE_TITLE}`;
+const description = 'La página que buscas no existe. Vuelve al inicio o escríbenos por WhatsApp.';
+---
+
+<Layout title={title} description={description}>
+  <Header />
+  <main id="contenido" class="wrap sec">
+    <p class="eyebrow">Error 404</p>
+    <h1>No encontramos esta página</h1>
+    <p class="lead">Puede que el enlace esté mal escrito o que la página ya no exista.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href={linkWhatsApp('Hola, no encuentro una página en la web y quiero información.')} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      <a class="btn btn-ghost" href="/">Volver al inicio</a>
+    </div>
+  </main>
+  <Footer />
+  <WhatsAppFlotante />
+</Layout>

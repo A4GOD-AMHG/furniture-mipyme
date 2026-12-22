@@ -1,21 +1,53 @@
 ---
+import { navegacion } from '../../data/navegacion';
 import { negocio } from '../../data/negocio';
 import { linkWhatsApp } from '../../lib/whatsapp';
+
+const rutaActual = Astro.url.pathname.replace(/\/+$/, '') || '/';
 ---
 
 <header class="top">
   <div class="wrap top-in">
-    <a href="#inicio" class="brand" aria-label={`${negocio.nombre}, inicio`}>
+    <a href="/#inicio" class="brand" aria-label={`${negocio.nombre}, inicio`}>
       <img src="/favicon.svg" width="36" height="36" alt="" />
       <span><b>{negocio.nombre}</b><small>Cienfuegos · Cuba</small></span>
     </a>
-    <nav aria-label="Principal">
-      <a href="#servicios">Servicios</a>
-      <a href="#trabajos">Trabajos</a>
-      <a href="#telas">Telas</a>
-      <a href="#ubicacion">Ubicación</a>
-      <a href="#contacto">Contacto</a>
+    <nav id="menu-principal" aria-label="Principal">
+      {navegacion.map((enlace) => (
+        <a href={enlace.href} aria-current={rutaActual === enlace.href ? 'page' : undefined}>{enlace.texto}</a>
+      ))}
     </nav>
     <a class="btn btn-wa sm" href={linkWhatsApp('Hola, quiero un presupuesto de tapicería.')} target="_blank" rel="noopener">WhatsApp</a>
+    <button type="button" class="menu-btn" data-menu-boton aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
   </div>
 </header>
+
+<script>
+  const boton = document.querySelector<HTMLButtonElement>('[data-menu-boton]');
+  const menu = document.querySelector<HTMLElement>('#menu-principal');
+
+  if (boton && menu) {
+    const cerrarMenu = () => {
+      boton.setAttribute('aria-expanded', 'false');
+      boton.setAttribute('aria-label', 'Abrir menú');
+      menu.classList.remove('abierto');
+    };
+
+    boton.addEventListener('click', () => {
+      const abierto = boton.getAttribute('aria-expanded') === 'true';
+      boton.setAttribute('aria-expanded', String(!abierto));
+      boton.setAttribute('aria-label', abierto ? 'Abrir menú' : 'Cerrar menú');
+      menu.classList.toggle('abierto', !abierto);
+    });
+
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape') cerrarMenu();
+    });
+
+    menu.querySelectorAll('a').forEach((enlace) => {
+      enlace.addEventListener('click', cerrarMenu);
+    });
+  }
+</script>
