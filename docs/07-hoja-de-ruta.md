@@ -2,7 +2,7 @@
 
 Cada tarea es **una rama y un Pull Request** hacia `development` (ver [02-flujo-git.md](./02-flujo-git.md)). No empieces la siguiente hasta que el revisor apruebe la anterior. Si una tarea es muy grande, divídela en varios PRs (por ejemplo, la 5 se puede hacer sección por sección).
 
-**Qué hay ahora:** una sola página (`src/pages/index.astro`, menos de 40 líneas) armada con componentes en `src/components/sections/` y `src/components/layout/`, los íconos en `src/components/common/Icono.astro` y las listas en `src/data/`. Incluye la galería con las 5 fotos de `src/assets/galeria/`, un mapa con Leaflet y un formulario que abre WhatsApp. Los estilos están en CSS normal (`src/styles/global.css`). Vue, Tailwind y shadcn-vue ya están instalados pero todavía no se usan.
+**Qué hay ahora:** un sitio multipágina con Inicio (`/`), Servicios (`/servicios`), Catálogo (`/catalogo`), Contacto (`/contacto`) y 404. `index.astro` tiene 39 líneas y arma la página con componentes en `src/components/sections/` y `src/components/layout/`, los íconos en `src/components/common/Icono.astro` y las listas y el menú en `src/data/`. Incluye la galería con las 5 fotos de `src/assets/galeria/`, un mapa con Leaflet y un formulario que abre WhatsApp. El menú tiene versión de celular accesible y enlace "Saltar al contenido". Los estilos están en CSS normal (`src/styles/global.css`). Vue, Tailwind y shadcn-vue ya están instalados pero todavía no se usan.
 
 **A dónde vamos:** un sitio **multipágina** (no SPA) con Inicio, Servicios, Catálogo y Contacto, donde cada servicio y cada mueble en venta tiene su página con su foto al compartir por WhatsApp, y desde cualquier parte se llega a WhatsApp con un clic.
 
@@ -13,20 +13,6 @@ Cada tarea es **una rama y un Pull Request** hacia `development` (ver [02-flujo-
 Ya están instalados, en su última versión: Astro, Vue (`@astrojs/vue`), Tailwind CSS 4 (`@tailwindcss/vite`), el sitemap (`@astrojs/sitemap`) y la base de shadcn-vue (`components.json`, `src/lib/utils.ts` y sus colores en `global.css`, apuntando a la paleta de la tapicería). Mira `astro.config.mjs` para ver cómo se conectan.
 
 Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
-
-## Tarea 4 — Navegación multipágina · rama `feat/navegacion`
-
-**Aprendes:** rutas por archivos, accesibilidad de menús.
-
-1. Crea `src/data/navegacion.ts` con: Inicio `/`, Servicios `/servicios`, Catálogo `/catalogo`, Contacto `/contacto`.
-2. Header y Footer leen de ahí (regla 4 de [04-prohibido.md](./04-prohibido.md)).
-3. Crea las páginas `servicios/index.astro`, `catalogo/index.astro` y `contacto.astro` con un título y "En construcción" por ahora. Cada una con su propio `title` y `description`.
-4. Menú del celular: un `<button aria-expanded aria-controls>` con un `<script>` pequeño en el `.astro` (no hace falta Vue). Que cierre con Esc.
-5. Marca la página actual en el menú con `aria-current="page"` (compara `Astro.url.pathname`).
-6. Crea `src/pages/404.astro` con un enlace a Inicio y otro a WhatsApp.
-7. Agrega el enlace "Saltar al contenido" y `aria-label` a cada `<nav>`.
-
-**Listo cuando:** puedes navegar las 4 páginas desde el menú en celular y en PC, y solo con el teclado (Tab, Enter, Esc).
 
 ## Tarea 5 — Pasar los estilos a Tailwind · rama `style/tailwind-<seccion>` (varios PRs)
 
