@@ -1,0 +1,25 @@
+---
+import { linkWhatsApp } from '../../lib/whatsapp';
+
+interface Props {
+  mensaje: string;
+  texto?: string;
+  pequeno?: boolean;
+  class?: string;
+}
+
+const { mensaje, texto = 'Escríbenos por WhatsApp', pequeno = false, class: clase } = Astro.props;
+---
+
+<a
+  href={linkWhatsApp(mensaje)}
+  target="_blank"
+  rel="noopener"
+  class:list={[
+    'inline-flex items-center justify-center gap-2 rounded-boton border-[1.5px] border-transparent bg-whatsapp font-semibold text-sm leading-none text-white no-underline shadow-whatsapp transition-[transform,background,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-oscuro',
+    pequeno ? 'min-h-9.5 px-4 py-2' : 'min-h-11.5 px-5 py-3',
+    clase,
+  ]}
+>
+  <slot>{texto}</slot>
+</a>

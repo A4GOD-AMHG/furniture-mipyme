@@ -1,25 +1,36 @@
 ---
+import Etiqueta from '../common/Etiqueta.astro';
 import Icono from '../common/Icono.astro';
 import { pasos } from '../../data/pasos';
 ---
 
-<section class="sec oficio">
-  <div class="wrap split">
-    <figure class="reveal">
-      <img src="/img/taller.webp" width="1400" height="1045" alt="Tapicero grapando tela azul en el brazo de un butacón en el taller" loading="lazy" />
+<section class="seccion bg-lino">
+  <div class="contenedor grid grid-cols-1 items-center gap-[clamp(2rem,6vw,5rem)] cols:grid-cols-2">
+    <figure class="reveal m-0">
+      <img
+        src="/img/taller.webp"
+        width="1400"
+        height="1045"
+        alt="Tapicero grapando tela azul en el brazo de un butacón en el taller"
+        loading="lazy"
+        class="aspect-[16/11] w-full rounded-foto object-cover shadow-elevada cols:aspect-[4/5]"
+      />
     </figure>
     <div class="reveal">
-      <p class="eyebrow">Cómo trabajamos</p>
+      <Etiqueta>Cómo trabajamos</Etiqueta>
       <h2>Del armazón viejo al pancho más cómodo de la casa</h2>
-      <ol class="steps">
+      <ol class="my-8 grid list-none gap-5 p-0">
         {pasos.map((p, i) => (
-          <li><span>{String(i + 1).padStart(2, '0')}</span><div><h3>{p.t}</h3><p>{p.d}</p></div></li>
+          <li class="flex gap-5">
+            <span class="min-w-9.5 font-titulo text-[1.8rem] leading-none font-normal text-mostaza italic">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3 class="text-lg">{p.t}</h3><p class="m-0 text-tinta-suave">{p.d}</p></div>
+          </li>
         ))}
       </ol>
-      <ul class="badges">
-        <li><Icono nombre="shield" />Garantía en costuras</li>
-        <li><Icono nombre="ruler" />Medición gratis</li>
-        <li><Icono nombre="truck" />Recogida y entrega</li>
+      <ul class="m-0 flex list-none flex-wrap gap-2.5 p-0">
+        <li class="flex items-center gap-1.5 rounded-full border border-linea bg-white px-3.5 py-2 text-sm font-semibold text-salvia"><Icono nombre="shield" clase="size-4.5" />Garantía en costuras</li>
+        <li class="flex items-center gap-1.5 rounded-full border border-linea bg-white px-3.5 py-2 text-sm font-semibold text-salvia"><Icono nombre="ruler" clase="size-4.5" />Medición gratis</li>
+        <li class="flex items-center gap-1.5 rounded-full border border-linea bg-white px-3.5 py-2 text-sm font-semibold text-salvia"><Icono nombre="truck" clase="size-4.5" />Recogida y entrega</li>
       </ul>
     </div>
   </div>

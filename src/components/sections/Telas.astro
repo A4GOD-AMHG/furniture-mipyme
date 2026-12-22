@@ -1,17 +1,22 @@
 ---
+import EncabezadoSeccion from '../common/EncabezadoSeccion.astro';
 import { telas } from '../../data/telas';
 ---
 
-<section id="telas" class="sec telas">
-  <div class="wrap">
-    <header class="sec-h reveal">
-      <p class="eyebrow">Muestrario</p>
-      <h2>Telas para el clima de Cuba</h2>
-      <p>Te llevamos las muestras a casa para que las toques y las veas con la luz de tu sala.</p>
-    </header>
-    <ul class="swatches">
+<section id="telas" class="seccion bg-linear-to-b from-lienzo to-lino">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      etiqueta="Muestrario"
+      titulo="Telas para el clima de Cuba"
+      texto="Te llevamos las muestras a casa para que las toques y las veas con la luz de tu sala."
+    />
+    <ul class="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-6 p-0 text-center">
       {telas.map((t) => (
-        <li class="reveal"><span class={`swatch ${t.sw}`}></span><b>{t.n}</b><small>{t.d}</small></li>
+        <li class="reveal group">
+          <span class:list={["relative mx-auto mb-4 block size-30 rounded-full shadow-[0_0_0_6px_white,0_0_0_7px_var(--color-linea),var(--shadow-elevada)] transition-transform duration-300 after:absolute after:inset-2.5 after:rounded-full after:border-[1.5px] after:border-dashed after:border-white/55 after:content-[''] group-hover:scale-105 group-hover:rotate-6", t.sw]}></span>
+          <b class="block font-titulo text-xl font-medium">{t.n}</b>
+          <small class="text-tinta-suave">{t.d}</small>
+        </li>
       ))}
     </ul>
   </div>

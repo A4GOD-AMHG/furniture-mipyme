@@ -1,38 +1,39 @@
 ---
+import EncabezadoSeccion from '../common/EncabezadoSeccion.astro';
 import Icono from '../common/Icono.astro';
 import { negocio } from '../../data/negocio';
 ---
 
-<section id="ubicacion" class="sec ubic">
-  <div class="wrap">
-    <header class="sec-h reveal">
-      <p class="eyebrow">Ubicación</p>
-      <h2>Estamos en el reparto Tulipán</h2>
-      <p>Pasa el cursor (o toca) el marcador para ver nuestra tarjeta.</p>
-    </header>
-    <div class="map-grid">
-      <div id="map" class="reveal" role="region" aria-label={`Mapa: ${negocio.nombre} en ${negocio.direccion}, ${negocio.ciudad}`}></div>
+<section id="ubicacion" class="seccion">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      etiqueta="Ubicación"
+      titulo="Estamos en el reparto Tulipán"
+      texto="Pasa el cursor (o toca) el marcador para ver nuestra tarjeta."
+    />
+    <div class="grid grid-cols-1 items-start gap-6 cols:grid-cols-[1.6fr_1fr]">
+      <div id="map" class="reveal z-0 h-[460px] rounded-foto border border-linea bg-lino shadow-elevada" role="region" aria-label={`Mapa: ${negocio.nombre} en ${negocio.direccion}, ${negocio.ciudad}`}></div>
       <aside class="reveal">
-        <div id="tarjeta" class="tarjeta">
-          <div class="t-front">
-            <div class="t-logo"><img src="/favicon.svg" width="40" height="40" alt="" /></div>
+        <div id="tarjeta" class="fondo-tarjeta relative flex aspect-[85/55] w-[340px] max-w-full flex-col justify-between overflow-hidden rounded-[14px] px-6 py-[22px] font-texto text-lino shadow-elevada after:pointer-events-none after:absolute after:inset-2 after:rounded-[9px] after:border after:border-dashed after:border-crema/35">
+          <div class="flex items-center gap-3">
+            <img src="/favicon.svg" width="40" height="40" alt="" class="rounded-xl ring-2 ring-white/30" />
             <div>
-              <p class="t-name">{negocio.nombre}</p>
-              <p class="t-sub">{negocio.eslogan}</p>
+              <p class="m-0 font-titulo text-xl leading-[1.1] font-medium text-white">{negocio.nombre}</p>
+              <p class="mt-0.5 mb-0 text-xs opacity-80">{negocio.eslogan}</p>
             </div>
           </div>
-          <ul class="t-data">
-            <li><Icono nombre="phone" />{negocio.telefono}</li>
-            <li><Icono nombre="pin" />{negocio.direccion}, {negocio.ciudad}</li>
-            <li><Icono nombre="clock" />{negocio.horario}</li>
+          <ul class="m-0 grid list-none gap-1 p-0 text-xs">
+            <li class="flex items-center gap-2"><Icono nombre="phone" clase="size-3.5 text-mostaza" />{negocio.telefono}</li>
+            <li class="flex items-center gap-2"><Icono nombre="pin" clase="size-3.5 text-mostaza" />{negocio.direccion}, {negocio.ciudad}</li>
+            <li class="flex items-center gap-2"><Icono nombre="clock" clase="size-3.5 text-mostaza" />{negocio.horario}</li>
           </ul>
-          <p class="t-foot">Panchos · Retapizado · Cabeceros · Fundas</p>
+          <p class="m-0 text-xs tracking-[0.12em] text-crema uppercase">Panchos · Retapizado · Cabeceros · Fundas</p>
         </div>
-        <div class="map-actions">
-          <button type="button" class="btn btn-line" id="print-card">
-            <Icono nombre="print" /> Imprimir tarjeta
+        <div class="mt-5 flex flex-wrap gap-3">
+          <button type="button" class="inline-flex min-h-11.5 cursor-pointer items-center justify-center gap-2 rounded-boton border-[1.5px] border-terracota bg-transparent px-5 py-3 text-sm leading-none font-semibold text-terracota transition-[transform,background,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-terracota hover:text-white" id="print-card">
+            <Icono nombre="print" clase="size-5" /> Imprimir tarjeta
           </button>
-          <a class="btn btn-line" href={`https://www.google.com/maps/dir/?api=1&destination=${negocio.lat},${negocio.lng}`} target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="inline-flex min-h-11.5 items-center justify-center gap-2 rounded-boton border-[1.5px] border-terracota bg-transparent px-5 py-3 text-sm leading-none font-semibold text-terracota no-underline transition-[transform,background,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-terracota hover:text-white" href={`https://www.google.com/maps/dir/?api=1&destination=${negocio.lat},${negocio.lng}`} target="_blank" rel="noopener">Cómo llegar</a>
         </div>
       </aside>
     </div>

@@ -1,28 +1,29 @@
 ---
+import EncabezadoSeccion from '../common/EncabezadoSeccion.astro';
 import Icono from '../common/Icono.astro';
 import { productos } from '../../data/productos';
 import { linkWhatsApp } from '../../lib/whatsapp';
 ---
 
-<section id="trabajos" class="sec">
-  <div class="wrap">
-    <header class="sec-h reveal">
-      <p class="eyebrow">Productos y ejemplos</p>
-      <h2>Modelos que puedes encargar</h2>
-      <p>Sobre tu mueble o con estructura nueva de madera dura. Todos se hacen a la medida.</p>
-    </header>
-    <div class="grid3">
+<section id="trabajos" class="seccion">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      etiqueta="Productos y ejemplos"
+      titulo="Modelos que puedes encargar"
+      texto="Sobre tu mueble o con estructura nueva de madera dura. Todos se hacen a la medida."
+    />
+    <div class="rejilla-tarjetas">
       {productos.map((p) => (
-        <article class="card prod reveal">
-          <div class={`prod-img ${p.sw}`}>
-            <span class="tag">{p.tag}</span>
-            <Icono nombre="sofa" />
+        <article class="tarjeta reveal group overflow-hidden">
+          <div class:list={['relative grid aspect-[4/3] place-items-center text-white/85', p.sw]}>
+            <span class="absolute top-4 left-4 rounded-full bg-lienzo px-3 py-1.5 text-xs font-bold tracking-[0.08em] text-tinta uppercase">{p.tag}</span>
+            <Icono nombre="sofa" clase="size-24 stroke-1 drop-shadow-lg transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3" />
           </div>
-          <div class="prod-body">
-            <p class="tela"><span class={`chip ${p.sw}`}></span>{p.tela}</p>
+          <div class="p-6">
+            <p class="mb-2.5 flex items-center gap-2 text-xs font-semibold tracking-[0.06em] text-tinta-suave uppercase"><span class:list={['size-3.5 rounded-full shadow-[0_0_0_2px_white,0_0_0_3px_var(--color-linea)]', p.sw]}></span>{p.tela}</p>
             <h3>{p.t}</h3>
-            <p>{p.d}</p>
-            <a class="btn btn-line" href={linkWhatsApp(`Hola, quiero cotizar: ${p.t} en ${p.tela.toLowerCase()}.`)} target="_blank" rel="noopener">Pedir precio</a>
+            <p class="text-tinta-suave">{p.d}</p>
+            <a class="inline-flex min-h-11.5 items-center justify-center gap-2 rounded-boton border-[1.5px] border-terracota bg-transparent px-5 py-3 text-sm leading-none font-semibold text-terracota no-underline transition-[transform,background,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-terracota hover:text-white" href={linkWhatsApp(`Hola, quiero cotizar: ${p.t} en ${p.tela.toLowerCase()}.`)} target="_blank" rel="noopener">Pedir precio</a>
           </div>
         </article>
       ))}
