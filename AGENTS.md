@@ -66,18 +66,19 @@ Explícale al estudiante por qué se hace: la documentación vieja que ya no es 
 ### Hecho
 
 - **Tarea 0, stack instalado:** Astro 7.5, Vue 3.5 (`@astrojs/vue`), Tailwind CSS 4.3 (`@tailwindcss/vite`) y `@astrojs/sitemap`, que genera `sitemap-index.xml` solo, al que apunta `public/robots.txt`. Base de shadcn-vue: `components.json`, `src/lib/utils.ts` (`cn`), alias `@/*` y los colores de shadcn en `global.css`, apuntando a la paleta de la tapicería.
-- **Tarea 1, imágenes:** 9 fotos realistas generadas con ChatGPT, en JPG de calidad 82 (originales de 150 a 370 KB): 5 en `src/assets/galeria/` y 4 en `src/assets/catalogo/`. Astro genera las versiones AVIF/WebP al construir la web, así que **no** las conviertas a mano ni las muevas a `public/`. Son provisionales hasta que el taller pase fotos reales (se reemplazan con el mismo nombre). Todavía no se usan en el código: la galería llega en la Tarea 3 y el catálogo en la 8.
+- **Tarea 1, imágenes:** 9 fotos realistas generadas con ChatGPT, en JPG de calidad 82 (originales de 150 a 370 KB): 5 en `src/assets/galeria/` y 4 en `src/assets/catalogo/`. Astro genera las versiones AVIF/WebP al construir la web, así que **no** las conviertas a mano ni las muevas a `public/`. Son provisionales hasta que el taller pase fotos reales (se reemplazan con el mismo nombre). Las 5 de la galería ya se usan en Inicio con `<Image />` (Tarea 3); las 4 del catálogo se usarán en la Tarea 8.
 - **Repo:** `main` y `development` protegidas (todo entra por PR; `main` requiere la aprobación del dueño por `CODEOWNERS`). Hay una plantilla de PR en `.github/`.
 - **Tarea 2, `.env` conectado:** las 4 variables están declaradas en `env.schema` de `astro.config.mjs` y se leen con `astro:env/client`. `SITE_TITLE` se usa en el `<title>` y `og:site_name`; `WHATSAPP_NUMBER` en `src/lib/whatsapp.ts` (`linkWhatsApp`) y en el script del formulario; `AUTHOR_GITHUB_USER` y `AUTHOR_GITHUB_URL` en los créditos del pie. Ya no existen `negocio.whatsapp` ni `wa()`.
+- **Tarea 3, `index.astro` partido en componentes:** `index.astro` tiene 39 líneas. Las secciones están en `src/components/sections/` (incluida `Galeria.astro` con las 5 fotos de `src/assets/galeria/` usando `<Image />`), header/footer/WhatsApp flotante/scripts en `src/components/layout/`, los íconos en `src/components/common/Icono.astro` (prop `nombre`) y las listas en `src/data/` (uno por archivo; `iconos.ts` solo tiene el tipo `NombreIcono`). La página se ve igual que antes salvo la galería nueva.
 
 ### Siguiente
 
-**Tarea 3: partir `index.astro` en componentes** (rama `refactor/partir-index`). Los pasos están en `docs/07-hoja-de-ruta.md`. Antes de empezar: `git switch development && git pull && pnpm install`.
+**Tarea 4: navegación multipágina** (rama `feat/navegacion`). Los pasos están en `docs/07-hoja-de-ruta.md`. Antes de empezar: `git switch development && git pull && pnpm install`.
 
 ### Cómo está el código ahora
 
-- Hay una sola página, `src/pages/index.astro` (~370 líneas), con todo adentro. Se parte en componentes en la Tarea 3.
-- Los datos del negocio están en `src/data/negocio.ts`.
+- `src/pages/index.astro` (39 líneas) solo compone el `Layout`, el header, las secciones, el footer y los scripts.
+- Las secciones viven en `src/components/sections/`, el layout común en `src/components/layout/`, los íconos en `src/components/common/Icono.astro` y los datos en `src/data/` (`negocio.ts`, `servicios.ts`, `productos.ts`, `telas.ts`, `pasos.ts`, `opiniones.ts`, `faqs.ts`).
 - `src/layouts/Layout.astro` tiene SEO, Open Graph, JSON-LD de negocio local y FAQ. **Consérvalo** al mover cosas.
 - Los estilos están en CSS normal en `src/styles/global.css`. Se pasan a Tailwind en la Tarea 5.
 
