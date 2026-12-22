@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { SITE_TITLE } from 'astro:env/client';
 import { negocio } from '../data/negocio';
 
 interface Props {
@@ -66,7 +67,7 @@ const jsonLd = [
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CU" />
-    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

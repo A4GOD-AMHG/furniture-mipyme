@@ -3,7 +3,6 @@ export const negocio = {
   nombre: 'Tapicería Tulipán',
   eslogan: 'Panchos y tapizado a medida en Cienfuegos',
   telefono: '+53 5555 5555',
-  whatsapp: '5355555555', // solo dígitos, con código de país
   email: 'contacto@tapiceriatulipan.com',
   direccion: 'Reparto Tulipán',
   ciudad: 'Cienfuegos',
@@ -16,6 +15,3 @@ export const negocio = {
   instagram: 'https://instagram.com/',
   facebook: 'https://facebook.com/',
 };
-
-export const wa = (texto: string) =>
-  `https://wa.me/${negocio.whatsapp}?text=${encodeURIComponent(texto)}`;
