@@ -14,18 +14,6 @@ Ya están instalados, en su última versión: Astro, Vue (`@astrojs/vue`), Tailw
 
 Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
 
-## Tarea 2 — Conectar el `.env` · rama `feat/variables-entorno`
-
-**Aprendes:** variables de entorno, `astro:env`, importar módulos.
-
-1. Sigue [05-env-y-seo.md](./05-env-y-seo.md), sección "Paso a paso".
-2. Crea `src/lib/whatsapp.ts` con `linkWhatsApp(mensaje)`.
-3. Cambia todos los `wa(...)` de `index.astro` por `linkWhatsApp(...)`. Borra `wa` y el campo `whatsapp` de `src/data/negocio.ts`.
-4. El `<title>` y `og:site_name` usan `SITE_TITLE`.
-5. Agrega en el pie de página: "Web hecha por @tu-usuario" con enlace a tu GitHub, sacado del `.env`.
-
-**Listo cuando:** cambias `WHATSAPP_NUMBER` en `.env`, reinicias `pnpm dev`, y todos los botones de WhatsApp usan el número nuevo. Si borras una variable del `.env`, `pnpm dev` da error diciendo cuál falta.
-
 ## Tarea 3 — Partir `index.astro` en componentes · rama `refactor/partir-index`
 
 **Aprendes:** componentes, props, `<slot />`, separar datos de vista.
