@@ -1,16 +1,49 @@
 ---
 import { SITE_TITLE } from 'astro:env/client';
 import Layout from '../../layouts/Layout.astro';
+import BotonWhatsApp from '../../components/common/BotonWhatsApp.astro';
+import EncabezadoSeccion from '../../components/common/EncabezadoSeccion.astro';
 import Etiqueta from '../../components/common/Etiqueta.astro';
+import TarjetaServicio from '../../components/common/TarjetaServicio.astro';
+import { obtenerServicios } from '../../lib/servicios';
 
+const servicios = await obtenerServicios();
 const title = `Servicios de tapicería en Cienfuegos | ${SITE_TITLE}`;
 const description = 'Forrado de panchos, retapizado, sillas, butacas, cabeceros, fundas a medida y tapicería de autos en Cienfuegos. Presupuesto por WhatsApp.';
 ---
 
 <Layout title={title} description={description}>
-  <div class="contenedor seccion">
-    <Etiqueta>Servicios</Etiqueta>
-    <h1>Servicios de tapicería</h1>
-    <p class="max-w-[54ch] text-lg text-tinta-suave">En construcción. Pronto vas a poder ver aquí cada servicio con su página y su presupuesto por WhatsApp.</p>
-  </div>
+  <section class="fondo-hero pt-[clamp(2rem,6vw,5rem)] pb-[clamp(2rem,5vw,4rem)]">
+    <div class="contenedor max-w-[760px]">
+      <Etiqueta>Servicios</Etiqueta>
+      <h1>Servicios de tapicería en Cienfuegos</h1>
+      <p class="max-w-[60ch] text-lg text-tinta-suave">
+        Fabricamos, forramos y arreglamos muebles y autos. Elige lo que necesitas y cuéntanos por WhatsApp qué tienes en casa.
+      </p>
+      <div class="mt-7">
+        <BotonWhatsApp mensaje="Hola, quiero información sobre sus servicios de tapicería.">Pedir presupuesto por WhatsApp</BotonWhatsApp>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion pt-0">
+    <div class="contenedor">
+      <EncabezadoSeccion
+        etiqueta="Qué hacemos"
+        titulo="¿Qué necesitas tapizar?"
+        texto="Cada servicio tiene su propia página con detalles, fotos y presupuesto por WhatsApp."
+      />
+      <div class="rejilla-tarjetas">
+        {servicios.map((servicio) => (
+          <TarjetaServicio
+            slug={servicio.id}
+            titulo={servicio.data.titulo}
+            descripcion={servicio.data.descripcion}
+            imagen={servicio.data.imagen}
+            imagenAlt={servicio.data.imagenAlt}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
 </Layout>

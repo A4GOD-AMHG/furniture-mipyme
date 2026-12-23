@@ -1,0 +1,32 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+  slug: string;
+  titulo: string;
+  descripcion: string;
+  imagen: ImageMetadata;
+  imagenAlt: string;
+}
+
+const { slug, titulo, descripcion, imagen, imagenAlt } = Astro.props;
+const url = `/servicios/${slug}`;
+---
+
+<article class="tarjeta group overflow-hidden">
+  <a href={url} class="block no-underline" aria-label={`Ver ${titulo}`}>
+    <Image
+      src={imagen}
+      alt={imagenAlt}
+      width={680}
+      loading="lazy"
+      class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
+  </a>
+  <div class="p-6">
+    <h3><a href={url} class="no-underline hover:text-terracota">{titulo}</a></h3>
+    <p class="text-tinta-suave">{descripcion}</p>
+    <a href={url} class="text-sm font-semibold text-terracota no-underline">Ver servicio →</a>
+  </div>
+</article>

@@ -1,0 +1,91 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { SITE_TITLE } from 'astro:env/client';
+import Layout from '../../layouts/Layout.astro';
+import BotonWhatsApp from '../../components/common/BotonWhatsApp.astro';
+import EncabezadoSeccion from '../../components/common/EncabezadoSeccion.astro';
+import Etiqueta from '../../components/common/Etiqueta.astro';
+import TarjetaServicio from '../../components/common/TarjetaServicio.astro';
+import Faq from '../../components/sections/Faq.astro';
+import Proceso from '../../components/sections/Proceso.astro';
+import { faqs } from '../../data/faqs';
+import { obtenerServicios, type Servicio } from '../../lib/servicios';
+
+export async function getStaticPaths() {
+  const servicios = await obtenerServicios();
+  return servicios.map((servicio) => ({
+    params: { slug: servicio.id },
+    props: { servicio },
+  }));
+}
+
+interface Props {
+  servicio: Servicio;
+}
+
+const { servicio } = Astro.props;
+const { Content } = await render(servicio);
+const todos = await obtenerServicios();
+const otros = todos.filter((s) => s.id !== servicio.id).slice(0, 3);
+const title = `${servicio.data.titulo} en Cienfuegos | ${SITE_TITLE}`;
+const description = servicio.data.descripcion;
+---
+
+<Layout title={title} description={description} image={servicio.data.imagen} faqs={faqs}>
+  <section class="fondo-hero pt-[clamp(2rem,6vw,4rem)] pb-[clamp(2.5rem,6vw,5rem)]">
+    <div class="contenedor grid grid-cols-1 items-center gap-[clamp(2rem,5vw,4rem)] cols:grid-cols-2">
+      <div class="reveal">
+        <a href="/servicios" class="mb-5 inline-flex text-sm font-semibold text-terracota no-underline">← Todos los servicios</a>
+        <Etiqueta>Servicio de tapicería</Etiqueta>
+        <h1>{servicio.data.titulo}</h1>
+        <p class="max-w-[54ch] text-lg text-tinta-suave">{servicio.data.descripcion}</p>
+        <div class="mt-8">
+          <BotonWhatsApp mensaje={servicio.data.mensajeWhatsApp}>Pedir presupuesto por WhatsApp</BotonWhatsApp>
+        </div>
+      </div>
+      <figure class="reveal m-0">
+        <Image
+          src={servicio.data.imagen}
+          alt={servicio.data.imagenAlt}
+          width={900}
+          class="aspect-[4/3] w-full rounded-foto object-cover shadow-elevada"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor grid grid-cols-1 items-start gap-[clamp(2rem,5vw,4rem)] cols:grid-cols-[minmax(0,1fr)_320px]">
+      <div class="contenido-servicio reveal">
+        <Content />
+      </div>
+      <aside class="reveal tarjeta p-7">
+        <Etiqueta>Presupuesto gratis</Etiqueta>
+        <h2 class="text-3xl">¿Te damos precio?</h2>
+        <p class="text-tinta-suave">Mándanos una foto del mueble por WhatsApp y te respondemos con una idea del presupuesto.</p>
+        <BotonWhatsApp mensaje={servicio.data.mensajeWhatsApp}>Escribir por WhatsApp</BotonWhatsApp>
+      </aside>
+    </div>
+  </section>
+
+  <Proceso />
+  <Faq />
+
+  <section class="seccion bg-lino">
+    <div class="contenedor">
+      <EncabezadoSeccion etiqueta="Más servicios" titulo="También podemos ayudarte con esto" />
+      <div class="rejilla-tarjetas">
+        {otros.map((otro) => (
+          <TarjetaServicio
+            slug={otro.id}
+            titulo={otro.data.titulo}
+            descripcion={otro.data.descripcion}
+            imagen={otro.data.imagen}
+            imagenAlt={otro.data.imagenAlt}
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>
