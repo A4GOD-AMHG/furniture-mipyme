@@ -2,7 +2,7 @@
 
 Cada tarea es **una rama y un Pull Request** hacia `development` (ver [02-flujo-git.md](./02-flujo-git.md)). No empieces la siguiente hasta que el revisor apruebe la anterior. Si una tarea es muy grande, divídela en varios PRs.
 
-**Qué hay ahora:** un sitio multipágina con Inicio (`/`), Servicios (`/servicios`), Catálogo (`/catalogo`), Contacto (`/contacto`) y 404. `index.astro` tiene 39 líneas y arma la página con componentes en `src/components/sections/` y `src/components/layout/`, los íconos en `src/components/common/Icono.astro` y las listas y el menú en `src/data/`. Incluye la galería con las 5 fotos de `src/assets/galeria/`, un mapa con Leaflet y un formulario que abre WhatsApp. El menú tiene versión de celular accesible y enlace "Saltar al contenido". Los estilos están en Tailwind CSS 4 con tokens en `@theme` (`src/styles/global.css`). Vue y shadcn-vue ya están instalados pero todavía no se usan.
+**Qué hay ahora:** un sitio multipágina con Inicio (`/`), Servicios (`/servicios`) y una página por servicio generada desde la colección `servicios` (`/servicios/<slug>`), Catálogo (`/catalogo`), Contacto (`/contacto`) y 404. `index.astro` arma la página con componentes en `src/components/sections/` y `src/components/layout/`, los íconos en `src/components/common/Icono.astro` y las listas y el menú en `src/data/`. Incluye la galería con las 5 fotos de `src/assets/galeria/`, un mapa con Leaflet y un formulario que abre WhatsApp. El menú tiene versión de celular accesible y enlace "Saltar al contenido". Los estilos están en Tailwind CSS 4 con tokens en `@theme` (`src/styles/global.css`). Cada página de servicio tiene su propio `og:image` en JPG. Vue y shadcn-vue ya están instalados pero todavía no se usan.
 
 **A dónde vamos:** un sitio **multipágina** (no SPA) con Inicio, Servicios, Catálogo y Contacto, donde cada servicio y cada mueble en venta tiene su página con su foto al compartir por WhatsApp, y desde cualquier parte se llega a WhatsApp con un clic.
 
@@ -13,42 +13,6 @@ Cada tarea es **una rama y un Pull Request** hacia `development` (ver [02-flujo-
 Ya están instalados, en su última versión: Astro, Vue (`@astrojs/vue`), Tailwind CSS 4 (`@tailwindcss/vite`), el sitemap (`@astrojs/sitemap`) y la base de shadcn-vue (`components.json`, `src/lib/utils.ts` y sus colores en `global.css`, apuntando a la paleta de la tapicería). Mira `astro.config.mjs` para ver cómo se conectan.
 
 Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
-
-## Tarea 6 — Servicios con su propia página · rama `feat/paginas-servicios`
-
-**Aprendes:** content collections, rutas dinámicas, `getStaticPaths`, SEO por página. **Es la tarea más importante.**
-
-1. En `src/content.config.ts` define la colección `servicios`:
-
-   ```ts
-   import { defineCollection } from 'astro:content';
-   import { glob } from 'astro/loaders';
-   import { z } from 'astro/zod';
-
-   const servicios = defineCollection({
-     loader: glob({ pattern: '**/*.md', base: './src/content/servicios' }),
-     schema: ({ image }) =>
-       z.object({
-         titulo: z.string(),
-         descripcion: z.string().max(155),
-         imagen: image(),
-         imagenAlt: z.string(),
-         palabrasClave: z.array(z.string()), // cómo lo busca la gente: "forrar", "pancho", "sofá"…
-         mensajeWhatsApp: z.string(),
-         orden: z.number(),
-       }),
-   });
-
-   export const collections = { servicios };
-   ```
-
-2. Crea un `.md` por servicio en `src/content/servicios/` (juegos de panchos, retapizado y forrado, sillas y butacas, cabeceros, fundas a medida, tapicería de autos). El texto largo va debajo del frontmatter. Pon las fotos en `src/assets/servicios/`.
-3. `src/pages/servicios/index.astro`: lista todos los servicios ordenados por `orden`, con `TarjetaServicio.astro`.
-4. `src/pages/servicios/[slug].astro`: una página por servicio con `getStaticPaths()`. Arriba foto + título + botón de WhatsApp con `mensajeWhatsApp`. Abajo el texto, el proceso, preguntas frecuentes y otros servicios.
-5. El `Layout` recibe `image` y genera el `og:image` en JPG (ver [05-env-y-seo.md](./05-env-y-seo.md)).
-6. En Inicio, la sección de servicios lee de la colección (ya no de `src/data/`).
-
-**Listo cuando:** `pnpm build` genera `dist/servicios/<slug>/index.html` para cada servicio, y en el código fuente de cada una hay un `og:title`, `og:description` y `og:image` distintos con URL completa.
 
 ## Tarea 7 — Buscador de servicios (primera isla de Vue) · rama `feat/buscador-servicios`
 

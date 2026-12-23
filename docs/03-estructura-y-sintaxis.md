@@ -51,7 +51,7 @@ furniture-mipyme/
 │  ├─ components/
 │  │  ├─ layout/             ← Header.astro, Footer.astro, WhatsAppFlotante.astro
 │  │  ├─ sections/           ← Hero.astro, Proceso.astro, Opiniones.astro, Faq.astro…
-│  │  ├─ common/             ← piezas chicas .astro reutilizables: BotonWhatsApp.astro, Etiqueta.astro, EncabezadoSeccion.astro, Icono.astro
+│  │  ├─ common/             ← piezas chicas .astro reutilizables: BotonWhatsApp.astro, Etiqueta.astro, EncabezadoSeccion.astro, TarjetaServicio.astro, Icono.astro
 │  │  ├─ ui/                 ← componentes de shadcn-vue (los genera el CLI, ver abajo)
 │  │  └─ islands/            ← SOLO componentes Vue interactivos: BuscadorServicios.vue, FormularioContacto.vue
 │  ├─ content/
@@ -61,7 +61,7 @@ furniture-mipyme/
 │  ├─ data/                  ← negocio.ts, navegacion.ts, faqs.ts (datos, no HTML)
 │  ├─ layouts/
 │  │  └─ Layout.astro        ← <html>, <head>, SEO, Open Graph
-│  ├─ lib/                   ← funciones sin HTML: whatsapp.ts, utils.ts (cn de shadcn)
+│  ├─ lib/                   ← funciones sin HTML: whatsapp.ts, rutas.ts, servicios.ts, utils.ts (cn de shadcn)
 │  ├─ pages/                 ← cada archivo = una URL
 │  │  ├─ index.astro         ← /
 │  │  ├─ 404.astro           ← página no encontrada
