@@ -2,6 +2,9 @@
 import '../styles/global.css';
 import { SITE_TITLE } from 'astro:env/client';
 import { negocio } from '../data/negocio';
+import Header from '../components/layout/Header.astro';
+import Footer from '../components/layout/Footer.astro';
+import WhatsAppFlotante from '../components/layout/WhatsAppFlotante.astro';
 
 interface Props {
   title: string;
@@ -90,6 +93,9 @@ const jsonLd = [
   </head>
   <body>
     <a class="absolute -top-25 left-4 z-2000 rounded-lg bg-tinta px-4 py-2.5 font-semibold text-lino no-underline focus:top-4" href="#contenido">Saltar al contenido</a>
-    <slot />
+    <Header />
+    <main id="contenido"><slot /></main>
+    <Footer />
+    <WhatsAppFlotante />
   </body>
 </html>

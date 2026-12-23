@@ -1,9 +1,6 @@
 ---
 import { SITE_TITLE } from 'astro:env/client';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
-import WhatsAppFlotante from '../components/layout/WhatsAppFlotante.astro';
 import BotonWhatsApp from '../components/common/BotonWhatsApp.astro';
 import Etiqueta from '../components/common/Etiqueta.astro';
 
@@ -12,8 +9,7 @@ const description = 'La página que buscas no existe. Vuelve al inicio o escríb
 ---
 
 <Layout title={title} description={description}>
-  <Header />
-  <main id="contenido" class="contenedor seccion">
+  <div class="contenedor seccion">
     <Etiqueta>Error 404</Etiqueta>
     <h1>No encontramos esta página</h1>
     <p class="max-w-[54ch] text-lg text-tinta-suave">Puede que el enlace esté mal escrito o que la página ya no exista.</p>
@@ -21,7 +17,5 @@ const description = 'La página que buscas no existe. Vuelve al inicio o escríb
       <BotonWhatsApp mensaje="Hola, no encuentro una página en la web y quiero información.">Escribir por WhatsApp</BotonWhatsApp>
       <a class="inline-flex min-h-11.5 items-center justify-center gap-2 rounded-boton border-[1.5px] border-tinta px-5 py-3 text-sm leading-none font-semibold no-underline transition-[transform,background,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-tinta hover:text-lienzo" href="/">Volver al inicio</a>
     </div>
-  </main>
-  <Footer />
-  <WhatsAppFlotante />
+  </div>
 </Layout>

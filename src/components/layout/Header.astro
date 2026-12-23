@@ -1,9 +1,10 @@
 ---
 import { navegacion } from '../../data/navegacion';
 import { negocio } from '../../data/negocio';
+import { rutaActual } from '../../lib/rutas';
 import BotonWhatsApp from '../common/BotonWhatsApp.astro';
 
-const rutaActual = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const ruta = rutaActual(Astro.url);
 ---
 
 <header class="sticky top-0 z-1000 border-b border-linea bg-lienzo/85 backdrop-blur-md">
@@ -23,7 +24,7 @@ const rutaActual = Astro.url.pathname.replace(/\/+$/, '') || '/';
       {navegacion.map((enlace) => (
         <a
           href={enlace.href}
-          aria-current={rutaActual === enlace.href ? 'page' : undefined}
+          aria-current={ruta === enlace.href ? 'page' : undefined}
           class="relative text-sm font-medium text-tinta-suave no-underline after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-terracota after:transition-transform after:duration-200 hover:text-tinta hover:after:scale-x-100 aria-[current=page]:text-tinta aria-[current=page]:after:scale-x-100 data-[abierto=true]:border-b data-[abierto=true]:border-linea data-[abierto=true]:py-3.5 data-[abierto=true]:text-base data-[abierto=true]:after:hidden data-[abierto=true]:last:border-b-0"
         >
           {enlace.texto}

@@ -1,9 +1,6 @@
 ---
 import { SITE_TITLE } from 'astro:env/client';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
-import WhatsAppFlotante from '../components/layout/WhatsAppFlotante.astro';
 import Etiqueta from '../components/common/Etiqueta.astro';
 
 const title = `Contacto y ubicación | ${SITE_TITLE}`;
@@ -11,12 +8,9 @@ const description = 'Escríbenos por WhatsApp o llámanos para pedir un presupue
 ---
 
 <Layout title={title} description={description}>
-  <Header />
-  <main id="contenido" class="contenedor seccion">
+  <div class="contenedor seccion">
     <Etiqueta>Contacto</Etiqueta>
     <h1>Hablemos de tu mueble</h1>
     <p class="max-w-[54ch] text-lg text-tinta-suave">En construcción. Pronto vas a poder ver aquí el formulario, el mapa y los datos para escribirnos por WhatsApp.</p>
-  </main>
-  <Footer />
-  <WhatsAppFlotante />
+  </div>
 </Layout>

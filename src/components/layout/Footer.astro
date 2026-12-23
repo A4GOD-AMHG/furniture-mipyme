@@ -2,8 +2,9 @@
 import { AUTHOR_GITHUB_URL, AUTHOR_GITHUB_USER } from 'astro:env/client';
 import { navegacion } from '../../data/navegacion';
 import { negocio } from '../../data/negocio';
+import { rutaActual } from '../../lib/rutas';
 
-const rutaActual = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const ruta = rutaActual(Astro.url);
 ---
 
 <footer class="bg-tinta pt-8 pb-22 text-sm text-lino/75">
@@ -13,7 +14,7 @@ const rutaActual = Astro.url.pathname.replace(/\/+$/, '') || '/';
       {navegacion.map((enlace) => (
         <a
           href={enlace.href}
-          aria-current={rutaActual === enlace.href ? 'page' : undefined}
+          aria-current={ruta === enlace.href ? 'page' : undefined}
           class="no-underline hover:text-lino aria-[current=page]:font-semibold aria-[current=page]:text-lino"
         >
           {enlace.texto}

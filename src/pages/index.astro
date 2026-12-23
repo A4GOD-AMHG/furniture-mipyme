@@ -1,9 +1,6 @@
 ---
 import { SITE_TITLE } from 'astro:env/client';
 import Layout from '../layouts/Layout.astro';
-import Header from '../components/layout/Header.astro';
-import Footer from '../components/layout/Footer.astro';
-import WhatsAppFlotante from '../components/layout/WhatsAppFlotante.astro';
 import ScriptsInicio from '../components/layout/ScriptsInicio.astro';
 import Hero from '../components/sections/Hero.astro';
 import Servicios from '../components/sections/Servicios.astro';
@@ -20,20 +17,15 @@ const title = `${SITE_TITLE} | Tapicería y juegos de panchos en Cienfuegos`;
 const description = 'Tapicería en Cienfuegos: fabricamos y forramos juegos de panchos, sofás, butacones, cabeceros y fundas a medida. Taller en el reparto Tulipán. Presupuesto gratis por WhatsApp.';
 ---
 <Layout title={title} description={description} faqs={faqs}>
-  <Header />
-  <main id="contenido">
-    <Hero />
-    <Servicios />
-    <Proceso />
-    <Galeria />
-    <Productos />
-    <Telas />
-    <Opiniones />
-    <Ubicacion />
-    <Faq />
-    <Contacto />
-  </main>
-  <Footer />
-  <WhatsAppFlotante />
+  <Hero />
+  <Servicios />
+  <Proceso />
+  <Galeria />
+  <Productos />
+  <Telas />
+  <Opiniones />
+  <Ubicacion />
+  <Faq />
+  <Contacto />
   <ScriptsInicio />
 </Layout>
