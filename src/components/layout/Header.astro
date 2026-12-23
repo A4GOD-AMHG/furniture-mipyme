@@ -19,13 +19,13 @@ const ruta = rutaActual(Astro.url);
     <nav
       id="menu-principal"
       aria-label="Principal"
-      class="hidden data-[abierto=true]:absolute data-[abierto=true]:inset-x-0 data-[abierto=true]:top-full data-[abierto=true]:z-10 data-[abierto=true]:mx-0 data-[abierto=true]:flex data-[abierto=true]:flex-col data-[abierto=true]:gap-0 data-[abierto=true]:border-b data-[abierto=true]:border-linea data-[abierto=true]:bg-lienzo/95 data-[abierto=true]:px-[clamp(1rem,4vw,3rem)] data-[abierto=true]:pt-2 data-[abierto=true]:pb-4 data-[abierto=true]:shadow-suave nav:ml-auto nav:flex nav:items-center nav:gap-6"
+      class="hidden nav:ml-auto nav:flex nav:items-center nav:gap-6"
     >
       {navegacion.map((enlace) => (
         <a
           href={enlace.href}
           aria-current={ruta === enlace.href ? 'page' : undefined}
-          class="relative text-sm font-medium text-tinta-suave no-underline after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-terracota after:transition-transform after:duration-200 hover:text-tinta hover:after:scale-x-100 aria-[current=page]:text-tinta aria-[current=page]:after:scale-x-100 data-[abierto=true]:border-b data-[abierto=true]:border-linea data-[abierto=true]:py-3.5 data-[abierto=true]:text-base data-[abierto=true]:after:hidden data-[abierto=true]:last:border-b-0"
+          class="relative text-sm font-medium text-tinta-suave no-underline after:absolute after:inset-x-0 after:-bottom-1 after:h-0.5 after:origin-left after:scale-x-0 after:bg-terracota after:transition-transform after:duration-200 hover:text-tinta hover:after:scale-x-100 aria-[current=page]:text-tinta aria-[current=page]:after:scale-x-100"
         >
           {enlace.texto}
         </a>
@@ -53,15 +53,14 @@ const ruta = rutaActual(Astro.url);
     const cerrarMenu = () => {
       boton.setAttribute('aria-expanded', 'false');
       boton.setAttribute('aria-label', 'Abrir menú');
-      delete menu.dataset.abierto;
+      menu.classList.remove('menu-movil-abierto');
     };
 
     boton.addEventListener('click', () => {
       const abierto = boton.getAttribute('aria-expanded') === 'true';
       boton.setAttribute('aria-expanded', String(!abierto));
       boton.setAttribute('aria-label', abierto ? 'Abrir menú' : 'Cerrar menú');
-      if (abierto) delete menu.dataset.abierto;
-      else menu.dataset.abierto = 'true';
+      menu.classList.toggle('menu-movil-abierto', !abierto);
     });
 
     document.addEventListener('keydown', (evento) => {
