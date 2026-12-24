@@ -50,6 +50,21 @@ Que un cliente **encuentre el servicio que busca** (en Google, en la web o por u
 | Archivos que se sirven tal cual         | `public/` (favicon, robots.txt, og.jpg)  |
 | Colores, fuentes, tamaños (tokens)      | `src/styles/global.css` dentro de `@theme` |
 
+## Notas del revisor para opencode (léelas siempre)
+
+1. **Todo en inglés, obligatorio:** nombres de rama, mensajes de commit, títulos de PR y comentarios en los PRs. El contenido de la web, el código del negocio y las URLs siguen en español.
+2. **Explícale Git y GitHub antes de tocar ramas.** El estudiante dijo que no entiende las ramas que estás creando. Antes de crear, cambiar o borrar una rama:
+   - di en una línea qué vas a hacer y por qué;
+   - enséñale `git branch` y `git log --oneline --graph -10` para que vea dónde está;
+   - recuérdale el modelo: `main` (publicado) ← `development` (trabajo junto) ← una rama por tarea. Un PR es pedir que tu rama entre a `development`;
+   - **nunca** crees una rama que él no haya pedido o entendido. Una tarea, una rama.
+   - Si una tarea depende de otra que aún no está fusionada, explícale que la rama nueva sale de la anterior y que el PR se debe mencionar en la descripción.
+3. **Cada PR lleva la plantilla llena** (qué hice, tarea, casillas de "Cómo lo probé" y capturas). Cuando termine las correcciones de una revisión, que **comente en el PR** (en inglés) que está listo para revisar.
+4. **Cuando toque el sitemap o el manifest, explícale para qué sirven:**
+   - **Sitemap** (`sitemap-index.xml`, lo genera solo `@astrojs/sitemap` al hacer `pnpm build`): la lista de todas las páginas de la web para que Google las encuentre y las indexe. `public/robots.txt` le dice a Google dónde está. Si se agrega una página nueva, aparece sola en el sitemap. Después de publicar, se envía en Google Search Console.
+   - **Manifest** (`public/manifest.webmanifest`): **no** sirve para indexar. Le dice al celular el nombre, el ícono y los colores de la web para cuando alguien la "instala" o la agrega a la pantalla de inicio.
+5. Las tareas nuevas pedidas por el revisor están en `docs/07-hoja-de-ruta.md`, en **"Tareas extra del revisor"**. Van después de la Tarea 6 y antes de la 7.
+
 ## Mantener el repo limpio (al terminar cada tarea)
 
 La meta es que, cuando la web esté terminada, `docs/` solo tenga las reglas que siguen vigentes y este archivo describa el proyecto completo (lo que sirve un `AGENTS.md` de toda la vida). Por eso, **en el mismo PR de cada tarea**, en un commit aparte (`docs: update agents.md after <tarea>`):
@@ -75,7 +90,7 @@ Explícale al estudiante por qué se hace: la documentación vieja que ya no es 
 
 ### Siguiente
 
-**Tarea 6: servicios con su propia página** (rama `feat/paginas-servicios`). Los pasos están en `docs/07-hoja-de-ruta.md`. Antes de empezar: `git switch development && git pull && pnpm install`.
+**Tarea 6: servicios con su propia página** (rama `feat/paginas-servicios`, PR #10 abierto con cambios pedidos). Los pasos están en `docs/07-hoja-de-ruta.md`. Antes de empezar: `git switch development && git pull && pnpm install`.
 
 ### Cómo está el código ahora
 
