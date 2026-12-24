@@ -1,0 +1,34 @@
+---
+import { Image } from 'astro:assets';
+import EncabezadoSeccion from '../common/EncabezadoSeccion.astro';
+import costura from '../../assets/galeria/costura-a-mano.jpg';
+import tela from '../../assets/galeria/tela-sobre-espuma.jpg';
+import corte from '../../assets/galeria/corte-de-tela.jpg';
+import vivo from '../../assets/galeria/vivo-cojin.jpg';
+import espuma from '../../assets/galeria/espuma-y-cinchas.jpg';
+
+const fotos = [
+  { imagen: costura, alt: 'Manos de tapicero cosiendo a mano el borde de un cojín de lino', clase: 'col-span-2 galeria:col-span-2 galeria:row-span-2' },
+  { imagen: tela, alt: 'Manos estirando tela gris azulada sobre la espuma del brazo de un sofá', clase: 'col-span-2 galeria:col-span-2' },
+  { imagen: corte, alt: 'Manos cortando tela terracota con tijeras grandes sobre una mesa de madera', clase: 'aspect-[2/3] galeria:aspect-auto galeria:row-span-2' },
+  { imagen: vivo, alt: 'Detalle del vivo de un cojín terracota con puntadas a mano', clase: 'aspect-[2/3] galeria:aspect-auto galeria:row-span-2' },
+  { imagen: espuma, alt: 'Bloque de espuma amarilla nueva sobre las cinchas de un asiento de madera', clase: 'col-span-2 galeria:col-span-2' },
+];
+---
+
+<section id="galeria" class="seccion">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      etiqueta="Galería"
+      titulo="El taller, por dentro"
+      texto="Costura a mano, corte de tela y espuma nueva: así se trabaja cada mueble."
+    />
+    <div class="grid grid-cols-2 gap-4 galeria:grid-cols-4 galeria:grid-rows-[repeat(3,210px)]">
+      {fotos.map((foto) => (
+        <figure class:list={['reveal group m-0 aspect-[4/3] overflow-hidden rounded-tarjeta bg-lino shadow-suave galeria:aspect-auto', foto.clase]}>
+          <Image src={foto.imagen} alt={foto.alt} width={900} loading="lazy" class="size-full object-cover transition-transform duration-500 group-hover:scale-105" />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

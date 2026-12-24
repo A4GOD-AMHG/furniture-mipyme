@@ -1,0 +1,19 @@
+---
+import EncabezadoSeccion from '../common/EncabezadoSeccion.astro';
+import { opiniones } from '../../data/opiniones';
+---
+
+<section class="seccion">
+  <div class="contenedor">
+    <EncabezadoSeccion etiqueta="Clientes" titulo="Lo que dicen en Cienfuegos" />
+    <div class="rejilla-tarjetas">
+      {opiniones.map((o) => (
+        <figure class="tarjeta reveal m-0 p-8">
+          <p class="tracking-[0.15em] text-mostaza" aria-label="5 de 5 estrellas">★★★★★</p>
+          <blockquote class="mb-5 font-titulo text-xl leading-normal italic">“{o.t}”</blockquote>
+          <figcaption class="text-sm text-tinta-suave"><b>{o.n}</b> · {o.z}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

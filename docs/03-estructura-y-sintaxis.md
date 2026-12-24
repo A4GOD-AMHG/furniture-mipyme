@@ -51,7 +51,7 @@ furniture-mipyme/
 │  ├─ components/
 │  │  ├─ layout/             ← Header.astro, Footer.astro, WhatsAppFlotante.astro
 │  │  ├─ sections/           ← Hero.astro, Proceso.astro, Opiniones.astro, Faq.astro…
-│  │  ├─ common/             ← piezas chicas .astro reutilizables: BotonWhatsApp.astro, Icono.astro
+│  │  ├─ common/             ← piezas chicas .astro reutilizables: BotonWhatsApp.astro, Etiqueta.astro, EncabezadoSeccion.astro, Icono.astro
 │  │  ├─ ui/                 ← componentes de shadcn-vue (los genera el CLI, ver abajo)
 │  │  └─ islands/            ← SOLO componentes Vue interactivos: BuscadorServicios.vue, FormularioContacto.vue
 │  ├─ content/
@@ -197,8 +197,9 @@ Si pones un componente Vue **sin** `client:*`, se ve pero los botones no hacen n
 ```
 
 - Y se usan como clases: `bg-lienzo`, `text-terracota`, `font-titulo`.
-- Mobile first: las clases sin prefijo son para el celular. `md:` y `lg:` son para pantallas más grandes. Diseña primero para el celular, porque así entran casi todos los clientes.
-- Si repites la misma lista larga de clases 3 veces, **haz un componente** (`<Etiqueta>`, `<BotonWhatsApp>`).
+- Además de los breakpoints normales de Tailwind, el sitio define tres propios en `@theme`: `nav:` (860px, menú de escritorio), `cols:` (900px, secciones a dos columnas) y `galeria:` (720px, rejilla de fotos). Se usan como `nav:flex`, `cols:grid-cols-2` o `galeria:grid-cols-4`.
+- Mobile first: las clases sin prefijo son para el celular. Los prefijos `nav:`, `cols:`, `galeria:` y `md:` son para pantallas más grandes. Diseña primero para el celular, porque así entran casi todos los clientes.
+- Si repites la misma lista larga de clases 3 veces, **haz un componente** (`<Etiqueta>`, `<BotonWhatsApp>`, `<EncabezadoSeccion>`) o una utilidad en `global.css` con `@utility` (`contenedor`, `seccion`, `tarjeta`…).
 
 ## shadcn-vue (componentes listos)
 

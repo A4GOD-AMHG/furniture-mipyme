@@ -1,0 +1,26 @@
+---
+import EncabezadoSeccion from '../common/EncabezadoSeccion.astro';
+import Icono from '../common/Icono.astro';
+import { servicios } from '../../data/servicios';
+import { linkWhatsApp } from '../../lib/whatsapp';
+---
+
+<section id="servicios" class="seccion">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      etiqueta="Servicios"
+      titulo="Todo lo que se sienta, lo tapizamos"
+      texto="Del armazón a la última costura: trabajo artesanal con materiales que duran."
+    />
+    <div class="rejilla-tarjetas">
+      {servicios.map((s) => (
+        <article class="tarjeta reveal relative overflow-hidden p-8 after:pointer-events-none after:absolute after:inset-2 after:rounded-[.7rem] after:border after:border-dashed after:border-transparent after:transition-colors after:duration-300 hover:after:border-terracota/35">
+          <span class="mb-5 grid size-13 place-items-center rounded-full border border-linea bg-white text-terracota"><Icono nombre={s.i} clase="size-6.5" /></span>
+          <h3>{s.t}</h3>
+          <p class="text-tinta-suave">{s.d}</p>
+          <a href={linkWhatsApp(`Hola, me interesa el servicio: ${s.t}.`)} target="_blank" rel="noopener" class="text-sm font-semibold text-terracota no-underline">Consultar →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

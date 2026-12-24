@@ -1,0 +1,45 @@
+---
+import { WHATSAPP_NUMBER } from 'astro:env/client';
+import { negocio } from '../../data/negocio';
+---
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script is:inline define:vars={{ lat: negocio.lat, lng: negocio.lng, num: WHATSAPP_NUMBER }}>
+  // Aparición suave al hacer scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('in'), io.unobserve(e.target))), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  // Formulario → mensaje de WhatsApp (no hay backend)
+  document.getElementById('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const txt = `Hola, soy ${f.get('nombre')}. Me interesa: ${f.get('servicio')}.` +
+      (f.get('zona') ? ` Estoy en ${f.get('zona')}.` : '') +
+      (f.get('msg') ? ` Detalles: ${f.get('msg')}` : '');
+    window.open(`https://wa.me/${num}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
+  });
+
+  document.getElementById('print-card').addEventListener('click', () => {
+    document.body.classList.add('print-card');
+    window.print();
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-card'));
+
+  // Mapa: la tarjeta aparece al pasar el cursor por el marcador (toque en móvil)
+  window.addEventListener('load', () => {
+    if (!window.L) return; // sin conexión al CDN: la tarjeta y "Cómo llegar" siguen visibles
+    const map = L.map('map', { scrollWheelZoom: false }).setView([lat, lng], 16);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; OpenStreetMap',
+    }).addTo(map);
+    const icon = L.divIcon({ className: 'pin', html: '<span></span>', iconSize: [44, 44], iconAnchor: [22, 44] });
+    const card = document.getElementById('tarjeta').cloneNode(true);
+    card.removeAttribute('id');
+    L.marker([lat, lng], { icon, keyboard: true, title: 'Ver tarjeta' })
+      .addTo(map)
+      .bindTooltip(card, { direction: 'top', offset: [0, -44], className: 'card-tip', opacity: 1 })
+      .on('click', (e) => e.target.toggleTooltip());
+  });
+</script>

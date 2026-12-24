@@ -1,0 +1,16 @@
+---
+import { SITE_TITLE } from 'astro:env/client';
+import Layout from '../../layouts/Layout.astro';
+import Etiqueta from '../../components/common/Etiqueta.astro';
+
+const title = `Servicios de tapicería en Cienfuegos | ${SITE_TITLE}`;
+const description = 'Forrado de panchos, retapizado, sillas, butacas, cabeceros, fundas a medida y tapicería de autos en Cienfuegos. Presupuesto por WhatsApp.';
+---
+
+<Layout title={title} description={description}>
+  <div class="contenedor seccion">
+    <Etiqueta>Servicios</Etiqueta>
+    <h1>Servicios de tapicería</h1>
+    <p class="max-w-[54ch] text-lg text-tinta-suave">En construcción. Pronto vas a poder ver aquí cada servicio con su página y su presupuesto por WhatsApp.</p>
+  </div>
+</Layout>

@@ -1,0 +1,33 @@
+---
+import Etiqueta from '../common/Etiqueta.astro';
+import Icono from '../common/Icono.astro';
+import { negocio } from '../../data/negocio';
+import { servicios } from '../../data/servicios';
+---
+
+<section id="contacto" class="seccion fondo-contacto text-lino">
+  <div class="contenedor grid grid-cols-1 items-center gap-[clamp(2rem,6vw,5rem)] cols:grid-cols-2">
+    <div class="reveal">
+      <Etiqueta clara>Contacto</Etiqueta>
+      <h2 class="text-white">¿Tu sala necesita un cambio?</h2>
+      <p>Cuéntanos qué mueble tienes y te respondemos por WhatsApp con un presupuesto. Sin compromiso.</p>
+      <ul class="m-0 grid list-none gap-3 p-0">
+        <li class="flex items-center gap-3"><Icono nombre="phone" clase="size-5.5 text-mostaza" /><a href={`tel:${negocio.telefono.replace(/\s/g, '')}`} class="underline">{negocio.telefono}</a></li>
+        <li class="flex items-center gap-3"><Icono nombre="pin" clase="size-5.5 text-mostaza" />{negocio.direccion}, {negocio.ciudad}</li>
+        <li class="flex items-center gap-3"><Icono nombre="clock" clase="size-5.5 text-mostaza" />{negocio.horario}</li>
+      </ul>
+    </div>
+    <form id="form" class="tarjeta reveal grid gap-4 p-8 text-tinta">
+      <h3>Agenda una visita</h3>
+      <label class="grid gap-1.5 text-sm font-semibold">Nombre<input name="nombre" required autocomplete="name" class="campo" /></label>
+      <label class="grid gap-1.5 text-sm font-semibold">¿Qué necesitas?
+        <select name="servicio" class="campo">
+          {servicios.map((s) => <option>{s.t}</option>)}
+        </select>
+      </label>
+      <label class="grid gap-1.5 text-sm font-semibold">Reparto / dirección<input name="zona" placeholder="Ej: Punta Gorda" autocomplete="street-address" class="campo" /></label>
+      <label class="grid gap-1.5 text-sm font-semibold">Detalles<textarea name="msg" rows="3" placeholder="Ej: sofá de 3 plazas y 2 butacones, quiero cambiar la espuma" class="campo"></textarea></label>
+      <button class="inline-flex min-h-11.5 cursor-pointer items-center justify-center gap-2 rounded-boton border-[1.5px] border-transparent bg-whatsapp px-5 py-3 text-sm leading-none font-semibold text-white shadow-whatsapp transition-[transform,background,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-whatsapp-oscuro" type="submit">Enviar por WhatsApp</button>
+    </form>
+  </div>
+</section>

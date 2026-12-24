@@ -1,0 +1,33 @@
+---
+import { AUTHOR_GITHUB_URL, AUTHOR_GITHUB_USER } from 'astro:env/client';
+import { navegacion } from '../../data/navegacion';
+import { negocio } from '../../data/negocio';
+import { rutaActual } from '../../lib/rutas';
+
+const ruta = rutaActual(Astro.url);
+---
+
+<footer class="bg-tinta pt-8 pb-22 text-sm text-lino/75">
+  <div class="contenedor flex flex-wrap justify-between gap-4">
+    <p class="m-0"><b>{negocio.nombre}</b> · Tapicería y panchos a medida · {negocio.direccion}, {negocio.ciudad}, Cuba</p>
+    <nav class="flex flex-wrap gap-3.5" aria-label="Pie de página">
+      {navegacion.map((enlace) => (
+        <a
+          href={enlace.href}
+          aria-current={ruta === enlace.href ? 'page' : undefined}
+          class="no-underline hover:text-lino aria-[current=page]:font-semibold aria-[current=page]:text-lino"
+        >
+          {enlace.texto}
+        </a>
+      ))}
+    </nav>
+    <p class="m-0">
+      <a href={negocio.instagram} target="_blank" rel="noopener" class="underline hover:text-lino">Instagram</a> ·
+      <a href={negocio.facebook} target="_blank" rel="noopener" class="underline hover:text-lino">Facebook</a> ·
+      © {new Date().getFullYear()}
+    </p>
+    <p class="m-0">
+      Web hecha por <a href={AUTHOR_GITHUB_URL} target="_blank" rel="noopener" class="underline hover:text-lino">@{AUTHOR_GITHUB_USER}</a>
+    </p>
+  </div>
+</footer>
