@@ -1,19 +1,24 @@
 ---
 import '../styles/global.css';
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
 import { SITE_TITLE } from 'astro:env/client';
 import { negocio } from '../data/negocio';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
 import WhatsAppFlotante from '../components/layout/WhatsAppFlotante.astro';
+import fotoPorDefecto from '../assets/catalogo/sofa-terracota.jpg';
 
 interface Props {
   title: string;
   description: string;
   faqs?: { q: string; a: string }[];
+  image?: ImageMetadata;
 }
-const { title, description, faqs = [] } = Astro.props;
+const { title, description, faqs = [], image = fotoPorDefecto } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/img/sala.webp', Astro.site);
+const og = await getImage({ src: image, width: 1200, format: 'jpg', quality: 75 });
+const ogImage = new URL(og.src, Astro.site);
 
 const jsonLd = [
   {
@@ -75,6 +80,7 @@ const jsonLd = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta name="twitter:card" content="summary_large_image" />
 
     <meta name="geo.region" content="CU-06" />
@@ -97,5 +103,18 @@ const jsonLd = [
     <main id="contenido"><slot /></main>
     <Footer />
     <WhatsAppFlotante />
+    <script>
+      const io = new IntersectionObserver(
+        (entradas) =>
+          entradas.forEach((entrada) => {
+            if (entrada.isIntersecting) {
+              entrada.target.classList.add('in');
+              io.unobserve(entrada.target);
+            }
+          }),
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
   </body>
 </html>
