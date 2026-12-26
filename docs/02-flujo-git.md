@@ -6,7 +6,7 @@
 main          ← lo que está publicado. NADIE sube directo. Solo el revisor fusiona aquí.
   └ development   ← donde se junta el trabajo terminado. Tampoco se sube directo.
        └ feat/header      ← tu rama de trabajo. Aquí sí haces commits.
-       └ fix/boton-whatsapp
+       └ fix/whatsapp-button
 ```
 
 - `main` está **protegida**: GitHub rechaza cualquier `git push` directo. Solo entran Pull Requests aprobados por el revisor.
@@ -20,19 +20,19 @@ main          ← lo que está publicado. NADIE sube directo. Solo el revisor fu
 ```bash
 git switch development
 git pull
-git switch -c feat/nombre-corto-de-la-tarea
+git switch -c feat/short-task-name
 ```
 
-Nombres de rama: minúsculas, guiones, sin tildes ni espacios. Empiezan por el tipo:
+Nombres de rama: **en inglés, obligatorio**, en minúsculas, con guiones y sin espacios. Empiezan por el tipo:
 
 | Prefijo     | Cuándo                                   | Ejemplo                    |
 | ----------- | ---------------------------------------- | -------------------------- |
-| `feat/`     | algo nuevo                               | `feat/buscador-servicios`  |
-| `fix/`      | arreglar algo roto                       | `fix/link-whatsapp`        |
-| `refactor/` | reorganizar sin cambiar lo que se ve     | `refactor/partir-index`    |
-| `style/`    | solo diseño/CSS                          | `style/colores-tailwind`   |
+| `feat/`     | algo nuevo                               | `feat/service-search`  |
+| `fix/`      | arreglar algo roto                       | `fix/whatsapp-link`        |
+| `refactor/` | reorganizar sin cambiar lo que se ve     | `refactor/split-home`    |
+| `style/`    | solo diseño/CSS                          | `style/tailwind-colors`   |
 | `docs/`     | solo documentación                       | `docs/readme`              |
-| `chore/`    | configuración, dependencias              | `chore/instalar-tailwind`  |
+| `chore/`    | configuración, dependencias              | `chore/install-tailwind`  |
 
 ### 2. Trabajar y hacer commits pequeños
 
@@ -112,6 +112,8 @@ git commit -m "fix(seo): use jpg for og:image" -m "WhatsApp does not always rend
 git commit -m "chore(env)!: rename PHONE to WHATSAPP_NUMBER" -m "BREAKING CHANGE: update your .env file."
 ```
 
+**Los comentarios en el PR** también van en inglés (por ejemplo: `Fixed the duplicated images, ready for review`).
+
 **El título del PR** sigue el mismo formato: `feat(services): add service pages with whatsapp previews`.
 
 > **NO** uses `git add .` a ciegas. Mira antes `git status`: si aparece `.env`, `dist/` o `node_modules/`, algo está mal en el `.gitignore`. Pregunta.
@@ -121,7 +123,7 @@ git commit -m "chore(env)!: rename PHONE to WHATSAPP_NUMBER" -m "BREAKING CHANGE
 La primera vez:
 
 ```bash
-git push -u origin feat/nombre-corto-de-la-tarea
+git push -u origin feat/short-task-name
 ```
 
 Las siguientes veces, solo `git push`.
@@ -156,7 +158,7 @@ Corrige en **la misma rama**, haz commit y `git push`. El PR se actualiza solo. 
 ```bash
 git switch development
 git pull
-git branch -d feat/nombre-corto-de-la-tarea    # borra tu rama local, ya no hace falta
+git branch -d feat/short-task-name    # borra tu rama local, ya no hace falta
 ```
 
 Y vuelves al paso 1 con la siguiente tarea.
@@ -170,7 +172,7 @@ Y vuelves al paso 1 con la siguiente tarea.
 | Me equivoqué en el mensaje del último commit (sin push) | `git commit --amend -m "mensaje nuevo"`           |
 | `development` avanzó mientras yo trabajaba       | `git switch development && git pull && git switch mi-rama && git merge development` |
 | Conflicto al hacer merge                         | Abre los archivos marcados, elige qué código queda, borra las marcas `<<<<<<<` `=======` `>>>>>>>`, luego `git add` y `git commit` |
-| `git push` dice "protected branch"              | Estás en `main` o `development`. Crea tu rama: `git switch -c feat/lo-que-sea` y haz push de esa |
+| `git push` dice "protected branch"              | Estás en `main` o `development`. Crea tu rama: `git switch -c feat/whatever` y haz push de esa |
 
 ## NO hagas esto
 
