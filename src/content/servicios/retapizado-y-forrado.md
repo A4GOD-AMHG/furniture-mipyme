@@ -1,7 +1,7 @@
 ---
 titulo: Retapizado y forrado
 descripcion: "Desarmamos tu mueble, reforzamos la estructura, cambiamos espuma y cinchas y lo forramos con la tela que elijas. Vamos a medir a tu casa."
-imagen: ../../assets/servicios/retapizado-y-forrado.jpg
+imagen: ../../assets/galeria/tela-sobre-espuma.jpg
 imagenAlt: Tela de tapicería extendida sobre espuma en el taller
 palabrasClave:
   - retapizar

@@ -1,7 +1,7 @@
 ---
 titulo: Fundas a medida
 descripcion: "Confeccionamos fundas desmontables con cremallera para sofás, butacones y cojines. Fáciles de quitar y lavar, ideales con niños y mascotas."
-imagen: ../../assets/servicios/fundas-a-medida.jpg
+imagen: ../../assets/galeria/costura-a-mano.jpg
 imagenAlt: Costura a mano de una funda de tapicería en el taller
 palabrasClave:
   - fundas

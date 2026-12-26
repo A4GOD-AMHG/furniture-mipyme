@@ -1,7 +1,7 @@
 ---
 titulo: Juegos de panchos
 descripcion: "Fabricamos juegos de sala completos a tu medida: sofá, butacones y cojines con espuma firme y costura reforzada. Presupuesto por WhatsApp."
-imagen: ../../assets/servicios/juegos-de-panchos.jpg
+imagen: ../../assets/catalogo/sofa-terracota.jpg
 imagenAlt: Sofá terracota tapizado a mano en el taller
 palabrasClave:
   - juegos de panchos

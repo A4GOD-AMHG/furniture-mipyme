@@ -1,7 +1,7 @@
 ---
 titulo: Cabeceros de cama
 descripcion: "Hacemos cabeceros acolchados lisos o en capitoné con botones forrados, a la medida de tu cama. Medimos y te mostramos telas en casa."
-imagen: ../../assets/servicios/cabeceros.jpg
+imagen: ../../assets/galeria/espuma-y-cinchas.jpg
 imagenAlt: Detalle de espuma y cinchas para el acolchado de un cabecero
 palabrasClave:
   - cabecero

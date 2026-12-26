@@ -1,7 +1,7 @@
 ---
 titulo: Tapicería de autos
 descripcion: "Tapizamos asientos, techos y paneles de puertas de autos clásicos y modernos, con costura reforzada para el uso diario. Presupuesto por WhatsApp."
-imagen: ../../assets/servicios/tapiceria-de-autos.jpg
+imagen: ../../assets/galeria/corte-de-tela.jpg
 imagenAlt: Corte de tela para tapizar en el taller
 palabrasClave:
   - tapizar auto

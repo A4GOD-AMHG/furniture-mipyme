@@ -1,7 +1,7 @@
 ---
 titulo: Sillas y butacas
 descripcion: "Tapizamos sillas de comedor, butacas, sillones de oficina y banquetas. Cambio de esponja, tapiz y costura a medida en Cienfuegos."
-imagen: ../../assets/servicios/sillas-y-butacas.jpg
+imagen: ../../assets/catalogo/butacon-salvia.jpg
 imagenAlt: Butaca tapizada en tela salvia
 palabrasClave:
   - sillas
