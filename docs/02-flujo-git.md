@@ -134,10 +134,14 @@ Un PR es pedirle al revisor: "mira mis cambios y, si están bien, júntalos con 
 
 ```bash
 pnpm build                 # si falla, NO abras el PR: arréglalo primero
-gh pr create --base development --fill
+gh pr create --base development --web
 ```
 
-`--fill` usa tus commits como título y descripción. Después abre el PR en el navegador y completa la plantilla:
+`--web` abre el formulario del PR en el navegador **con la plantilla ya cargada**. Escribe el título en inglés (`type: description`), llena cada parte de la plantilla y dale a **Create pull request**.
+
+> **NO uses `--fill`:** pone tus commits como descripción y **se salta la plantilla**.
+
+Para volver a ver el PR después:
 
 ```bash
 gh pr view --web
