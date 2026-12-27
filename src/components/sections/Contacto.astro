@@ -2,7 +2,9 @@
 import Etiqueta from '../common/Etiqueta.astro';
 import Icono from '../common/Icono.astro';
 import { negocio } from '../../data/negocio';
-import { servicios } from '../../data/servicios';
+import { obtenerServicios } from '../../lib/servicios';
+
+const servicios = await obtenerServicios();
 ---
 
 <section id="contacto" class="seccion fondo-contacto text-lino">
@@ -22,7 +24,7 @@ import { servicios } from '../../data/servicios';
       <label class="grid gap-1.5 text-sm font-semibold">Nombre<input name="nombre" required autocomplete="name" class="campo" /></label>
       <label class="grid gap-1.5 text-sm font-semibold">¿Qué necesitas?
         <select name="servicio" class="campo">
-          {servicios.map((s) => <option>{s.t}</option>)}
+          {servicios.map((s) => <option>{s.data.titulo}</option>)}
         </select>
       </label>
       <label class="grid gap-1.5 text-sm font-semibold">Reparto / dirección<input name="zona" placeholder="Ej: Punta Gorda" autocomplete="street-address" class="campo" /></label>
