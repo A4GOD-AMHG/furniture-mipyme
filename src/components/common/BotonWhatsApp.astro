@@ -1,4 +1,5 @@
 ---
+import WhatsAppIcono from '../../assets/iconos/whatsapp-white.svg';
 import { linkWhatsApp } from '../../lib/whatsapp';
 
 interface Props {
@@ -21,5 +22,6 @@ const { mensaje, texto = 'Escríbenos por WhatsApp', pequeno = false, class: cla
     clase,
   ]}
 >
+  <WhatsAppIcono class="size-5 shrink-0" aria-hidden="true" />
   <slot>{texto}</slot>
 </a>
