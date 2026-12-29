@@ -49,6 +49,63 @@ Que al pasar de una página a otra haya un fundido suave (fade in / fade out).
 
 **Listo cuando:** al navegar entre Inicio, Servicios y Contacto en Chrome se ve un fundido suave.
 
+### Extra F — Footer siempre abajo · rama `fix/sticky-footer`
+
+En páginas con poco contenido (Catálogo, Contacto) el footer queda a media pantalla, con un hueco vacío debajo. El footer tiene que quedar **siempre pegado al fondo**.
+
+- En `Layout.astro`: el `<body>` con `min-h-dvh flex flex-col` y el `<main>` con `flex-1`.
+
+**Listo cuando:** en `/catalogo`, con la ventana bien alta, el footer toca el borde de abajo.
+
+### Extra G — Logo y favicon provisionales · rama `feat/brand-logo`
+
+1. Diseña un logo sencillo en SVG para la tapicería: por ejemplo, un tulipán estilizado o una aguja con hilo, con los colores de la paleta (terracota y tinta). Nada de clipart ni de un sofá genérico.
+2. Úsalo en el Header (`src/assets/logo.svg`, importado como componente) y como favicon (`public/favicon.svg`).
+3. Es **provisional**, hasta que el taller tenga un logo real.
+
+**Listo cuando:** el logo se ve nítido en el Header, en el celular y en la PC, y la pestaña del navegador muestra el favicon nuevo.
+
+### Extra H — Todos los botones de "pedir precio" con WhatsApp · rama `style/quote-buttons`
+
+Todo botón que diga "Pedir presupuesto", "Cotizar", "Pedir precio" o "Escribir por WhatsApp" tiene que ser un `<BotonWhatsApp>` (verde, con el ícono). Busca en todo el proyecto los botones o enlaces que hacen eso con otro estilo y cámbialos.
+
+**Listo cuando:** buscar `wa.me` y `linkWhatsApp(` solo encuentra `BotonWhatsApp.astro`, `WhatsAppFlotante.astro`, `whatsapp.ts` y el script del formulario.
+
+### Extra I — Footer más profesional · rama `style/footer-redesign`
+
+1. Rediseña el footer en columnas: el negocio (nombre, dirección y horario), la navegación, el contacto (WhatsApp y teléfono) y las redes. En el celular, una columna debajo de otra.
+2. **Créditos más profesionales**, en una línea aparte abajo y con letra pequeña: `Diseño y desarrollo: <a>Tu Nombre / @usuario</a>`. **Los créditos salen del `.env`** (`AUTHOR_GITHUB_USER` y `AUTHOR_GITHUB_URL`), nunca escritos a mano. Revisa que tu `.env` tenga tu usuario real y no `tu-usuario`.
+3. Buen contraste: el texto del footer tiene que leerse bien sobre el fondo oscuro.
+
+**Listo cuando:** el footer se ve ordenado en el celular y en la PC, y los créditos muestran tu usuario real, sacado del `.env`.
+
+### Extra J — Contraste de la sección de contacto · rama `style/contact-contrast`
+
+El fondo café de la sección de contacto hace que el texto se lea mal. Ajusta los colores (fondo más oscuro o texto más claro) hasta que el contraste sea al menos **4.5:1**. Compruébalo en DevTools: inspecciona el texto y mira el "Contrast ratio" en el selector de color.
+
+**Listo cuando:** todo el texto de esa sección marca ✓ AA en DevTools.
+
+### Extra K — Ubicación: tarjeta y mapa · rama `feat/location-card`
+
+1. **Rediseña la tarjeta** del negocio que acompaña al mapa: nombre, dirección, horario y teléfono, con buena jerarquía y espacio.
+2. **El borde y las esquinas redondeadas del mapa** tienen que quedar por encima del mapa, no por detrás. Pon `overflow-hidden` e `isolate` en el contenedor del mapa, y el `rounded-…` en ese mismo contenedor.
+3. **Ícono de ubicación con forma de pin** (Map Pin) para el marcador y en la tarjeta, del mismo estilo que los demás íconos (agrégalo a `Icono.astro`).
+4. **Quita el botón "Imprimir tarjeta"** y el CSS de impresión que ya no se use.
+5. **"Cómo llegar"** abre Google Maps con la ruta hasta el taller: `https://www.google.com/maps/dir/?api=1&destination=LAT,LNG` (con las coordenadas de `negocio.ts`). Que sea un botón bien visible dentro de la tarjeta, no un enlace suelto.
+6. **La atribución del mapa:** el texto de OpenStreetMap **no se puede quitar**. La licencia de OSM obliga a mostrarlo, y si se quita pueden bloquear el mapa. Lo que sí se puede hacer es quitar la palabra "Leaflet" (`attributionControl` con `prefix: false`) y dejar el crédito de OSM chiquito y discreto en una esquina.
+
+**Listo cuando:** la tarjeta se ve bien en el celular y en la PC, las esquinas del mapa están limpias, "Cómo llegar" abre Google Maps y no queda ningún rastro del botón de imprimir.
+
+### Extra L — Estilo más bonito y menos "de IA" · rama `style/visual-polish`
+
+Después de todo lo anterior, haz una pasada de diseño por toda la web siguiendo `docs/06-diseno.md`:
+- quita los números inventados ("+10 años", "+500 muebles");
+- quita las animaciones infinitas (la cinta de texto que se desliza y el latido del botón);
+- varía la composición de las secciones y usa fotos grandes;
+- respeta los espacios.
+
+Hazlo por partes, con un commit por sección y capturas de antes y después en el PR.
+
 ## Tarea 7 — Buscador de servicios (primera isla de Vue) · rama `feat/service-search`
 
 **Aprendes:** Vue (`ref`, `computed`, `v-model`, `v-for`), islas, `client:visible`.
@@ -86,7 +143,8 @@ El cliente escribe como habla ("forrar sillas", "esponja", "cabecero", "carro") 
 
 **Aprendes:** formularios accesibles, una isla Vue con shadcn-vue.
 
-1. Mueve el mapa y el formulario que hoy están en Inicio a `/contacto`.
+1. Mueve el mapa y el formulario que hoy están en Inicio a `/contacto`. **El formulario va solo en `/contacto`, no en Inicio**; en Inicio deja una sección corta con un botón "Contáctanos" que lleve a `/contacto`.
+   - El campo de mensaje (`<textarea>`) con `rows="3"` y la clase `resize-none` (que no se pueda estirar).
 2. Convierte el formulario en `src/components/islands/FormularioContacto.vue` (`client:visible`): nombre, qué mueble, qué necesita (un `select` con los servicios), reparto/municipio. Al enviar arma el texto y abre WhatsApp. **No hay servidor**: no guardes nada.
 3. Usa componentes de shadcn-vue para los campos (`pnpm dlx shadcn-vue@latest add input select button label`).
 4. Cada campo con su `<label>`. Errores escritos en texto, no solo en rojo.

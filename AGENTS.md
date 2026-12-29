@@ -63,7 +63,9 @@ Que un cliente **encuentre el servicio que busca** (en Google, en la web o por u
 4. **Cuando toque el sitemap o el manifest, explícale para qué sirven:**
    - **Sitemap** (`sitemap-index.xml`, lo genera solo `@astrojs/sitemap` al hacer `pnpm build`): la lista de todas las páginas de la web para que Google las encuentre y las indexe. `public/robots.txt` le dice a Google dónde está. Si se agrega una página nueva, aparece sola en el sitemap. Después de publicar, se envía en Google Search Console.
    - **Manifest** (`public/manifest.webmanifest`): **no** sirve para indexar. Le dice al celular el nombre, el ícono y los colores de la web para cuando alguien la "instala" o la agrega a la pantalla de inicio.
-5. Las tareas nuevas pedidas por el revisor están en `docs/07-hoja-de-ruta.md`, en **"Tareas extra del revisor"**. Van después de la Tarea 6 y antes de la 7.
+5. Las tareas nuevas pedidas por el revisor están en `docs/07-hoja-de-ruta.md`, en **"Tareas extra del revisor"** (C a L). Van después de la Tarea 6 y antes de la 7, en orden.
+6. **Títulos de PR:** al abrir el formulario con `--web`, GitHub pone el nombre de la rama como título. **Bórralo** y escribe solo `type(scope): description`. La plantilla se **llena**, no basta con abrirla.
+7. **Si algo se ve raro (un ícono, un color), inspecciónalo con DevTools** y mira qué regla CSS lo cambia antes de tocar nada. Ejemplo real: una regla global `svg { fill: none }` convertía el ícono de WhatsApp en un contorno.
 
 ## Mantener el repo limpio (al terminar cada tarea)
 
