@@ -18,16 +18,6 @@ Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
 
 Cada una es **su propia rama y su propio PR**, en inglés. No las mezcles con otras tareas.
 
-### Extra C — Preguntas frecuentes con animación al abrir y cerrar · rama `feat/faq-animation`
-
-Las preguntas son `<details>`. Que se abran y se cierren con una transición suave de altura y opacidad, de entrada y de salida.
-
-- **Hazlo con CSS, sin Vue ni JavaScript:** `interpolate-size: allow-keywords` y una transición sobre `::details-content` (`block-size` y `opacity`). Opencode: busca la documentación actual de esas propiedades antes de escribirlas.
-- En navegadores viejos simplemente abre sin animación, y está bien.
-- Respeta `prefers-reduced-motion` (sin animación para quien lo pidió).
-
-**Listo cuando:** abrir y cerrar una pregunta se ve suave en Chrome, y con "reducir movimiento" activado abre sin animar.
-
 ### Extra D — Manifest de la web · rama `feat/web-manifest`
 
 1. Crea `public/manifest.webmanifest` con `name`, `short_name`, `description`, `lang: "es-CU"`, `start_url: "/"`, `display: "standalone"`, `background_color`, `theme_color` (los de la paleta) e `icons` (el favicon y un PNG de 512×512).
