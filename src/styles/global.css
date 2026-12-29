@@ -153,32 +153,6 @@
   }
 }
 
-/* Preguntas frecuentes: abrir y cerrar con una transición suave de alto y opacidad */
-:root {
-  interpolate-size: allow-keywords;
-}
-
-details::details-content {
-  block-size: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition:
-    block-size .3s ease,
-    opacity .2s ease,
-    content-visibility .3s allow-discrete;
-}
-
-details[open]::details-content {
-  block-size: auto;
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  details::details-content {
-    transition: none;
-  }
-}
-
 /* Piezas repetidas y utilidades de Tailwind */
 @utility contenedor {
   width: 100%;

@@ -133,7 +133,7 @@ El cliente escribe como habla ("forrar sillas", "esponja", "cabecero", "carro") 
 
 **Aprendes:** formularios accesibles, una isla Vue con shadcn-vue.
 
-1. Mueve el mapa y el formulario que hoy están en Inicio a `/contacto`. **El formulario va solo en `/contacto`, no en Inicio**; en Inicio deja una sección corta con un botón "Contáctanos" que lleve a `/contacto`.
+1. **El formulario y el mapa van en los dos lugares: en Inicio (como ahora) y también en `/contacto`.** Hoy `/contacto` está casi vacía, con un "En construcción". Llénala con las **mismas** secciones `Contacto.astro` y `Ubicacion.astro`. Reutiliza los componentes, **no copies el código** (regla 3). El script del formulario y del mapa (`ScriptsInicio.astro`) tiene que cargarse en las dos páginas; renómbralo a algo como `ScriptsContacto.astro`.
    - El campo de mensaje (`<textarea>`) con `rows="3"` y la clase `resize-none` (que no se pueda estirar).
 2. Convierte el formulario en `src/components/islands/FormularioContacto.vue` (`client:visible`): nombre, qué mueble, qué necesita (un `select` con los servicios), reparto/municipio. Al enviar arma el texto y abre WhatsApp. **No hay servidor**: no guardes nada.
 3. Usa componentes de shadcn-vue para los campos (`pnpm dlx shadcn-vue@latest add input select button label`).
