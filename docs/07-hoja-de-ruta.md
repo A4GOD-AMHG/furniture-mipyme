@@ -18,17 +18,6 @@ Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
 
 Cada una es **su propia rama y su propio PR**, en inglés. No las mezcles con otras tareas.
 
-### Extra A — Navegar solo entre páginas, sin `#` · rama `refactor/page-links`
-
-En Inicio todavía hay enlaces a anclas (`/#inicio` en el logo del Header, `#trabajos` en el botón "Ver trabajos" del Hero). La web es **multipágina**: cada enlace lleva a una página real.
-
-1. Busca todos los `href` que empiecen por `#` o `/#` (`Ctrl + Shift + F` y busca `#`).
-2. El logo va a `/`. "Ver trabajos" va a `/catalogo`. Cualquier otro ancla va a la página que corresponda (`/servicios`, `/catalogo`, `/contacto`).
-3. Borra los `id` de las secciones que ya nadie usa.
-4. **Excepción:** el enlace "Saltar al contenido" (`#contenido`) **se queda**, porque es de accesibilidad.
-
-**Listo cuando:** buscar `href="#` y `href="/#` solo encuentra `#contenido`.
-
 ### Extra B — Ícono de WhatsApp en los botones · rama `feat/whatsapp-icon`
 
 El ícono oficial ya está en `src/assets/iconos/whatsapp-white.svg`. Astro deja importar un `.svg` como componente: se pega dentro del HTML, sin pedir otro archivo al servidor.
