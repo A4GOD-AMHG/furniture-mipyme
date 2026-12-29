@@ -18,23 +18,6 @@ Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
 
 Cada una es **su propia rama y su propio PR**, en inglés. No las mezcles con otras tareas.
 
-### Extra B — Ícono de WhatsApp en los botones · rama `feat/whatsapp-icon`
-
-El ícono oficial ya está en `src/assets/iconos/whatsapp-white.svg`. Astro deja importar un `.svg` como componente: se pega dentro del HTML, sin pedir otro archivo al servidor.
-
-```astro
----
-import WhatsAppIcono from '../../assets/iconos/whatsapp-white.svg';
----
-<WhatsAppIcono class="size-5" aria-hidden="true" />
-```
-
-1. Úsalo en el botón **WhatsApp del Header** (al lado del texto) y en el **botón flotante** (`WhatsAppFlotante.astro`).
-2. Borra el `<path>` de WhatsApp escrito a mano que hay en `WhatsAppFlotante.astro` y en `Hero.astro`, y usa el componente también ahí (regla 6: no repetir).
-3. Ideal: que `BotonWhatsApp.astro` muestre el ícono solo, así cualquier botón de WhatsApp lo tiene.
-
-**Listo cuando:** no quede ningún `<path>` de WhatsApp copiado a mano y los dos botones muestren el ícono.
-
 ### Extra C — Preguntas frecuentes con animación al abrir y cerrar · rama `feat/faq-animation`
 
 Las preguntas son `<details>`. Que se abran y se cierren con una transición suave de altura y opacidad, de entrada y de salida.
