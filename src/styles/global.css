@@ -135,7 +135,7 @@
   h3 { font-size: 1.35rem; font-weight: 500; }
   p { margin: 0 0 1em; }
 
-  svg {
+  svg:not([fill]) {
     width: 22px;
     height: 22px;
     flex: none;
