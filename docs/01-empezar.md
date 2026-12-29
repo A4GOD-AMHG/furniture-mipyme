@@ -170,7 +170,7 @@ Si ves la descripción y el README, ya eres colaborador.
 | Comando                                   | Para qué                                                  |
 | ----------------------------------------- | --------------------------------------------------------- |
 | `gh repo clone A4GOD-AMHG/furniture-mipyme` | Descargar el repo (solo la primera vez)                 |
-| `gh pr create --base development --fill`  | Abrir un Pull Request de tu rama hacia `development`      |
+| `gh pr create --base development --web`   | Abrir un Pull Request de tu rama hacia `development` (con la plantilla) |
 | `gh pr view --web`                        | Abrir tu PR en el navegador                               |
 | `gh pr view --comments`                   | Leer los comentarios del revisor                          |
 | `gh pr status`                            | Ver en qué estado están tus PRs (aprobado, con cambios…) |

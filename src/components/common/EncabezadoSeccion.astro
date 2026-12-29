@@ -1,0 +1,17 @@
+---
+import Etiqueta from './Etiqueta.astro';
+
+interface Props {
+  etiqueta: string;
+  titulo: string;
+  texto?: string;
+}
+
+const { etiqueta, titulo, texto } = Astro.props;
+---
+
+<header class="reveal mx-auto mb-12 max-w-[640px] text-center">
+  <Etiqueta>{etiqueta}</Etiqueta>
+  <h2>{titulo}</h2>
+  {texto && <p class="text-tinta-suave">{texto}</p>}
+</header>

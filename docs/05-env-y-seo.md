@@ -16,7 +16,7 @@ AUTHOR_GITHUB_URL="https://github.com/tu-usuario"  # enlace de los créditos
 WHATSAPP_NUMBER="5355555555"                       # solo dígitos, con el 53 delante
 ```
 
-## Paso a paso: conectar el `.env` con Astro (Tarea 2 de la hoja de ruta)
+## Paso a paso: conectar el `.env` con Astro
 
 Astro tiene `astro:env`, que **revisa** que las variables existan y tengan el tipo correcto. Si falta una, el build falla con un mensaje claro en vez de publicar una web rota.
 

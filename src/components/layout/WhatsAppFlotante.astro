@@ -1,0 +1,14 @@
+---
+import WhatsAppIcono from '../../assets/iconos/whatsapp-white.svg';
+import { linkWhatsApp } from '../../lib/whatsapp';
+---
+
+<a
+  class="fixed right-5 bottom-5 z-1001 grid size-15 place-items-center rounded-full bg-whatsapp text-white shadow-whatsapp-flotante transition-transform duration-200 animate-ping-wa-lento hover:scale-110"
+  href={linkWhatsApp('Hola, quiero información sobre sus servicios de tapicería.')}
+  target="_blank"
+  rel="noopener"
+  aria-label="Escribir por WhatsApp"
+>
+  <WhatsAppIcono class="size-8" aria-hidden="true" />
+</a>

@@ -1,0 +1,28 @@
+---
+import EncabezadoSeccion from '../common/EncabezadoSeccion.astro';
+import TarjetaServicio from '../common/TarjetaServicio.astro';
+import { obtenerServicios } from '../../lib/servicios';
+
+const servicios = await obtenerServicios();
+---
+
+<section class="seccion">
+  <div class="contenedor">
+    <EncabezadoSeccion
+      etiqueta="Servicios"
+      titulo="Todo lo que se sienta, lo tapizamos"
+      texto="Del armazón a la última costura: trabajo artesanal con materiales que duran."
+    />
+    <div class="rejilla-tarjetas">
+      {servicios.map((servicio) => (
+        <TarjetaServicio
+          slug={servicio.id}
+          titulo={servicio.data.titulo}
+          descripcion={servicio.data.descripcion}
+          imagen={servicio.data.imagen}
+          imagenAlt={servicio.data.imagenAlt}
+        />
+      ))}
+    </div>
+  </div>
+</section>

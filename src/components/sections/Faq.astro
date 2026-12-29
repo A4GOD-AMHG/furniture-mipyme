@@ -1,0 +1,47 @@
+---
+import EncabezadoSeccion from '../common/EncabezadoSeccion.astro';
+import { faqs } from '../../data/faqs';
+---
+
+<section class="seccion">
+  <div class="contenedor max-w-[820px]">
+    <EncabezadoSeccion etiqueta="Preguntas frecuentes" titulo="Lo que más nos preguntan" />
+    {faqs.map((f) => (
+      <details data-faq class="reveal group border-b border-linea py-4.5">
+        <summary class="flex cursor-pointer list-none justify-between gap-4 font-titulo text-xl font-medium after:font-texto after:text-[1.6rem] after:leading-none after:font-normal after:text-terracota after:transition-transform after:duration-200 after:content-['+'] group-open:after:rotate-45 [&::-webkit-details-marker]:hidden">{f.q}</summary>
+        <div data-faq-respuesta class="overflow-hidden"><p class="m-0 pt-3 text-tinta-suave">{f.a}</p></div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Animación de abrir/cerrar que funciona en todos los navegadores (Firefox aún no anima <details> solo con CSS)
+  const reducido = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLDetailsElement>('[data-faq]').forEach((detalle) => {
+    const resumen = detalle.querySelector('summary');
+    const respuesta = detalle.querySelector<HTMLElement>('[data-faq-respuesta]');
+    if (!resumen || !respuesta) return;
+    let animacion: Animation | undefined;
+
+    resumen.addEventListener('click', (evento) => {
+      if (reducido.matches) return;
+      evento.preventDefault();
+      animacion?.cancel();
+
+      const abriendo = !detalle.open;
+      if (abriendo) detalle.open = true;
+      const alto = `${respuesta.scrollHeight}px`;
+
+      animacion = respuesta.animate(
+        { height: abriendo ? ['0px', alto] : [alto, '0px'], opacity: abriendo ? [0, 1] : [1, 0] },
+        { duration: 300, easing: 'ease' },
+      );
+      animacion.onfinish = () => {
+        if (!abriendo) detalle.open = false;
+        animacion = undefined;
+      };
+    });
+  });
+</script>

@@ -1,8 +1,8 @@
 # 7. Hoja de ruta: las tareas en orden
 
-Cada tarea es **una rama y un Pull Request** hacia `development` (ver [02-flujo-git.md](./02-flujo-git.md)). No empieces la siguiente hasta que el revisor apruebe la anterior. Si una tarea es muy grande, divídela en varios PRs (por ejemplo, la 5 se puede hacer sección por sección).
+Cada tarea es **una rama y un Pull Request** hacia `development` (ver [02-flujo-git.md](./02-flujo-git.md)). No empieces la siguiente hasta que el revisor apruebe la anterior. Si una tarea es muy grande, divídela en varios PRs.
 
-**Qué hay ahora:** una sola página (`src/pages/index.astro`, ~370 líneas) con todo adentro: datos, secciones, un mapa con Leaflet y un formulario que abre WhatsApp. Los estilos están en CSS normal (`src/styles/global.css`). Vue, Tailwind y shadcn-vue ya están instalados pero todavía no se usan.
+**Qué hay ahora:** un sitio multipágina con Inicio (`/`), Servicios (`/servicios`) y una página por servicio generada desde la colección `servicios` (`/servicios/<slug>`), Catálogo (`/catalogo`), Contacto (`/contacto`) y 404. `index.astro` arma la página con componentes en `src/components/sections/` y `src/components/layout/`, los íconos en `src/components/common/Icono.astro` y las listas y el menú en `src/data/`. Incluye la galería con las 5 fotos de `src/assets/galeria/`, un mapa con Leaflet y un formulario que abre WhatsApp. El menú tiene versión de celular accesible y enlace "Saltar al contenido". Los estilos están en Tailwind CSS 4 con tokens en `@theme` (`src/styles/global.css`). Cada página de servicio tiene su propio `og:image` en JPG. Vue y shadcn-vue ya están instalados pero todavía no se usan.
 
 **A dónde vamos:** un sitio **multipágina** (no SPA) con Inicio, Servicios, Catálogo y Contacto, donde cada servicio y cada mueble en venta tiene su página con su foto al compartir por WhatsApp, y desde cualquier parte se llega a WhatsApp con un clic.
 
@@ -14,93 +14,89 @@ Ya están instalados, en su última versión: Astro, Vue (`@astrojs/vue`), Tailw
 
 Tú no tienes que hacer nada aquí, solo `pnpm install` después de `git pull`.
 
-## Tarea 2 — Conectar el `.env` · rama `feat/variables-entorno`
+## Tareas extra del revisor (después de la 6, antes de la 7, en este orden)
 
-**Aprendes:** variables de entorno, `astro:env`, importar módulos.
+Cada una es **su propia rama y su propio PR**, en inglés. No las mezcles con otras tareas.
 
-1. Sigue [05-env-y-seo.md](./05-env-y-seo.md), sección "Paso a paso".
-2. Crea `src/lib/whatsapp.ts` con `linkWhatsApp(mensaje)`.
-3. Cambia todos los `wa(...)` de `index.astro` por `linkWhatsApp(...)`. Borra `wa` y el campo `whatsapp` de `src/data/negocio.ts`.
-4. El `<title>` y `og:site_name` usan `SITE_TITLE`.
-5. Agrega en el pie de página: "Web hecha por @tu-usuario" con enlace a tu GitHub, sacado del `.env`.
+### Extra D — Manifest de la web · rama `feat/web-manifest`
 
-**Listo cuando:** cambias `WHATSAPP_NUMBER` en `.env`, reinicias `pnpm dev`, y todos los botones de WhatsApp usan el número nuevo. Si borras una variable del `.env`, `pnpm dev` da error diciendo cuál falta.
+1. Crea `public/manifest.webmanifest` con `name`, `short_name`, `description`, `lang: "es-CU"`, `start_url: "/"`, `display: "standalone"`, `background_color`, `theme_color` (los de la paleta) e `icons` (el favicon y un PNG de 512×512).
+2. Enlázalo en el `<head>` de `Layout.astro`: `<link rel="manifest" href="/manifest.webmanifest" />`.
 
-## Tarea 3 — Partir `index.astro` en componentes · rama `refactor/partir-index`
+**Listo cuando:** en DevTools → Application → Manifest aparecen el nombre, los colores y el ícono sin errores.
 
-**Aprendes:** componentes, props, `<slot />`, separar datos de vista.
+### Extra E — Transición suave entre páginas · rama `feat/page-transitions`
 
-1. Mueve las listas (`servicios`, `productos`, `telas`, `pasos`, `opiniones`, `faqs`) a archivos en `src/data/` (uno por lista).
-2. Mueve los íconos a `src/components/common/Icono.astro` (recibe `nombre` como prop).
-3. Saca cada `<section>` a `src/components/sections/` y el header y el footer a `src/components/layout/`.
-4. Deja `index.astro` cortito: el `Layout` y la lista de secciones.
-5. Agrega una sección `Galeria.astro` con las 5 fotos de `src/assets/galeria/` usando `<Image />`. Es lo único nuevo que se ve en esta tarea.
+Que al pasar de una página a otra haya un fundido suave (fade in / fade out).
 
-**Regla:** aparte de la galería, la página se tiene que ver **exactamente igual** que antes. Esto es un *refactor*: cambia cómo está organizado el código, no lo que se ve. Compara con capturas de antes.
+- **No se hace con Vue.** Vue solo vive dentro de su isla y no se entera de que cambiaste de página. Lo correcto en una web multipágina es la **View Transitions API** de CSS, que funciona entre páginas sin JavaScript:
+  ```css
+  @view-transition { navigation: auto; }
+  ```
+  Con eso el navegador ya hace un fundido. Se puede ajustar la duración con `::view-transition-old(root)` y `::view-transition-new(root)`.
+- Ponlo en `global.css` y desactívalo con `prefers-reduced-motion`.
+- Opencode: busca la documentación actual de `@view-transition` antes de escribirlo y explícale al estudiante por qué no se usa Vue aquí.
 
-**Listo cuando:** `index.astro` tiene menos de 40 líneas y ningún componente pasa de ~150.
+**Listo cuando:** al navegar entre Inicio, Servicios y Contacto en Chrome se ve un fundido suave.
 
-## Tarea 4 — Navegación multipágina · rama `feat/navegacion`
+### Extra F — Footer siempre abajo · rama `fix/sticky-footer`
 
-**Aprendes:** rutas por archivos, accesibilidad de menús.
+En páginas con poco contenido (Catálogo, Contacto) el footer queda a media pantalla, con un hueco vacío debajo. El footer tiene que quedar **siempre pegado al fondo**.
 
-1. Crea `src/data/navegacion.ts` con: Inicio `/`, Servicios `/servicios`, Catálogo `/catalogo`, Contacto `/contacto`.
-2. Header y Footer leen de ahí (regla 4 de [04-prohibido.md](./04-prohibido.md)).
-3. Crea las páginas `servicios/index.astro`, `catalogo/index.astro` y `contacto.astro` con un título y "En construcción" por ahora. Cada una con su propio `title` y `description`.
-4. Menú del celular: un `<button aria-expanded aria-controls>` con un `<script>` pequeño en el `.astro` (no hace falta Vue). Que cierre con Esc.
-5. Marca la página actual en el menú con `aria-current="page"` (compara `Astro.url.pathname`).
-6. Crea `src/pages/404.astro` con un enlace a Inicio y otro a WhatsApp.
-7. Agrega el enlace "Saltar al contenido" y `aria-label` a cada `<nav>`.
+- En `Layout.astro`: el `<body>` con `min-h-dvh flex flex-col` y el `<main>` con `flex-1`.
 
-**Listo cuando:** puedes navegar las 4 páginas desde el menú en celular y en PC, y solo con el teclado (Tab, Enter, Esc).
+**Listo cuando:** en `/catalogo`, con la ventana bien alta, el footer toca el borde de abajo.
 
-## Tarea 5 — Pasar los estilos a Tailwind · rama `style/tailwind-<seccion>` (varios PRs)
+### Extra G — Logo y favicon provisionales · rama `feat/brand-logo`
 
-**Aprendes:** Tailwind, tokens de diseño, mobile first.
+1. Diseña un logo sencillo en SVG para la tapicería: por ejemplo, un tulipán estilizado o una aguja con hilo, con los colores de la paleta (terracota y tinta). Nada de clipart ni de un sofá genérico.
+2. Úsalo en el Header (`src/assets/logo.svg`, importado como componente) y como favicon (`public/favicon.svg`).
+3. Es **provisional**, hasta que el taller tenga un logo real.
 
-1. Primer PR: en `global.css`, agrega `@import "tailwindcss";` y pasa los colores y fuentes de `:root` a `@theme` (ver [03-estructura-y-sintaxis.md](./03-estructura-y-sintaxis.md)). Conecta los colores de shadcn (`--primary`, etc.) a esos tokens.
-2. Un PR por cada componente o sección: cambia sus clases CSS por clases de Tailwind y **borra** el CSS viejo que ya no se usa.
-3. Revisa [06-diseno.md](./06-diseno.md) en cada sección.
+**Listo cuando:** el logo se ve nítido en el Header, en el celular y en la PC, y la pestaña del navegador muestra el favicon nuevo.
 
-**Listo cuando:** `global.css` solo tiene el `@import`, `@theme`, estilos base y casi nada más.
+### Extra H — Todos los botones de "pedir precio" con WhatsApp · rama `style/quote-buttons`
 
-## Tarea 6 — Servicios con su propia página · rama `feat/paginas-servicios`
+Todo botón que diga "Pedir presupuesto", "Cotizar", "Pedir precio" o "Escribir por WhatsApp" tiene que ser un `<BotonWhatsApp>` (verde, con el ícono). Busca en todo el proyecto los botones o enlaces que hacen eso con otro estilo y cámbialos.
 
-**Aprendes:** content collections, rutas dinámicas, `getStaticPaths`, SEO por página. **Es la tarea más importante.**
+**Listo cuando:** buscar `wa.me` y `linkWhatsApp(` solo encuentra `BotonWhatsApp.astro`, `WhatsAppFlotante.astro`, `whatsapp.ts` y el script del formulario.
 
-1. En `src/content.config.ts` define la colección `servicios`:
+### Extra I — Footer más profesional · rama `style/footer-redesign`
 
-   ```ts
-   import { defineCollection } from 'astro:content';
-   import { glob } from 'astro/loaders';
-   import { z } from 'astro/zod';
+1. Rediseña el footer en columnas: el negocio (nombre, dirección y horario), la navegación, el contacto (WhatsApp y teléfono) y las redes. En el celular, una columna debajo de otra.
+2. **Créditos más profesionales**, en una línea aparte abajo y con letra pequeña: `Diseño y desarrollo: <a>Tu Nombre / @usuario</a>`. **Los créditos salen del `.env`** (`AUTHOR_GITHUB_USER` y `AUTHOR_GITHUB_URL`), nunca escritos a mano. Revisa que tu `.env` tenga tu usuario real y no `tu-usuario`.
+3. Buen contraste: el texto del footer tiene que leerse bien sobre el fondo oscuro.
 
-   const servicios = defineCollection({
-     loader: glob({ pattern: '**/*.md', base: './src/content/servicios' }),
-     schema: ({ image }) =>
-       z.object({
-         titulo: z.string(),
-         descripcion: z.string().max(155),
-         imagen: image(),
-         imagenAlt: z.string(),
-         palabrasClave: z.array(z.string()), // cómo lo busca la gente: "forrar", "pancho", "sofá"…
-         mensajeWhatsApp: z.string(),
-         orden: z.number(),
-       }),
-   });
+**Listo cuando:** el footer se ve ordenado en el celular y en la PC, y los créditos muestran tu usuario real, sacado del `.env`.
 
-   export const collections = { servicios };
-   ```
+### Extra J — Contraste de la sección de contacto · rama `style/contact-contrast`
 
-2. Crea un `.md` por servicio en `src/content/servicios/` (juegos de panchos, retapizado y forrado, sillas y butacas, cabeceros, fundas a medida, tapicería de autos). El texto largo va debajo del frontmatter. Pon las fotos en `src/assets/servicios/`.
-3. `src/pages/servicios/index.astro`: lista todos los servicios ordenados por `orden`, con `TarjetaServicio.astro`.
-4. `src/pages/servicios/[slug].astro`: una página por servicio con `getStaticPaths()`. Arriba foto + título + botón de WhatsApp con `mensajeWhatsApp`. Abajo el texto, el proceso, preguntas frecuentes y otros servicios.
-5. El `Layout` recibe `image` y genera el `og:image` en JPG (ver [05-env-y-seo.md](./05-env-y-seo.md)).
-6. En Inicio, la sección de servicios lee de la colección (ya no de `src/data/`).
+El fondo café de la sección de contacto hace que el texto se lea mal. Ajusta los colores (fondo más oscuro o texto más claro) hasta que el contraste sea al menos **4.5:1**. Compruébalo en DevTools: inspecciona el texto y mira el "Contrast ratio" en el selector de color.
 
-**Listo cuando:** `pnpm build` genera `dist/servicios/<slug>/index.html` para cada servicio, y en el código fuente de cada una hay un `og:title`, `og:description` y `og:image` distintos con URL completa.
+**Listo cuando:** todo el texto de esa sección marca ✓ AA en DevTools.
 
-## Tarea 7 — Buscador de servicios (primera isla de Vue) · rama `feat/buscador-servicios`
+### Extra K — Ubicación: tarjeta y mapa · rama `feat/location-card`
+
+1. **Rediseña la tarjeta** del negocio que acompaña al mapa: nombre, dirección, horario y teléfono, con buena jerarquía y espacio.
+2. **El borde y las esquinas redondeadas del mapa** tienen que quedar por encima del mapa, no por detrás. Pon `overflow-hidden` e `isolate` en el contenedor del mapa, y el `rounded-…` en ese mismo contenedor.
+3. **Ícono de ubicación con forma de pin** (Map Pin) para el marcador y en la tarjeta, del mismo estilo que los demás íconos (agrégalo a `Icono.astro`).
+4. **Quita el botón "Imprimir tarjeta"** y el CSS de impresión que ya no se use.
+5. **"Cómo llegar"** abre Google Maps con la ruta hasta el taller: `https://www.google.com/maps/dir/?api=1&destination=LAT,LNG` (con las coordenadas de `negocio.ts`). Que sea un botón bien visible dentro de la tarjeta, no un enlace suelto.
+6. **La atribución del mapa:** el texto de OpenStreetMap **no se puede quitar**. La licencia de OSM obliga a mostrarlo, y si se quita pueden bloquear el mapa. Lo que sí se puede hacer es quitar la palabra "Leaflet" (`attributionControl` con `prefix: false`) y dejar el crédito de OSM chiquito y discreto en una esquina.
+
+**Listo cuando:** la tarjeta se ve bien en el celular y en la PC, las esquinas del mapa están limpias, "Cómo llegar" abre Google Maps y no queda ningún rastro del botón de imprimir.
+
+### Extra L — Estilo más bonito y menos "de IA" · rama `style/visual-polish`
+
+Después de todo lo anterior, haz una pasada de diseño por toda la web siguiendo `docs/06-diseno.md`:
+- quita los números inventados ("+10 años", "+500 muebles");
+- quita las animaciones infinitas (la cinta de texto que se desliza y el latido del botón);
+- varía la composición de las secciones y usa fotos grandes;
+- respeta los espacios.
+
+Hazlo por partes, con un commit por sección y capturas de antes y después en el PR.
+
+## Tarea 7 — Buscador de servicios (primera isla de Vue) · rama `feat/service-search`
 
 **Aprendes:** Vue (`ref`, `computed`, `v-model`, `v-for`), islas, `client:visible`.
 
@@ -121,7 +117,7 @@ El cliente escribe como habla ("forrar sillas", "esponja", "cabecero", "carro") 
 
 **Listo cuando:** escribir "tapizar carro", "cabesero" (mal escrito, debe salir algo o el botón de WhatsApp) y "SOFÁ" da resultados razonables, y el JS de la isla solo se descarga al bajar hasta el buscador (míralo en DevTools → Network).
 
-## Tarea 8 — Catálogo (muebles a la venta) · rama `feat/catalogo`
+## Tarea 8 — Catálogo (muebles a la venta) · rama `feat/catalog`
 
 **Aprendes:** reutilizar lo de la tarea 5 en otra colección.
 
@@ -133,11 +129,12 @@ El cliente escribe como habla ("forrar sillas", "esponja", "cabecero", "carro") 
 
 **Listo cuando:** compartir `/catalogo/<slug>` muestra la foto de ese mueble, y el mensaje de WhatsApp dice qué mueble es.
 
-## Tarea 9 — Contacto · rama `feat/contacto`
+## Tarea 9 — Contacto · rama `feat/contact`
 
 **Aprendes:** formularios accesibles, una isla Vue con shadcn-vue.
 
-1. Mueve el mapa y el formulario que hoy están en Inicio a `/contacto`.
+1. **El formulario y el mapa van en los dos lugares: en Inicio (como ahora) y también en `/contacto`.** Hoy `/contacto` está casi vacía, con un "En construcción". Llénala con las **mismas** secciones `Contacto.astro` y `Ubicacion.astro`. Reutiliza los componentes, **no copies el código** (regla 3). El script del formulario y del mapa (`ScriptsInicio.astro`) tiene que cargarse en las dos páginas; renómbralo a algo como `ScriptsContacto.astro`.
+   - El campo de mensaje (`<textarea>`) con `rows="3"` y la clase `resize-none` (que no se pueda estirar).
 2. Convierte el formulario en `src/components/islands/FormularioContacto.vue` (`client:visible`): nombre, qué mueble, qué necesita (un `select` con los servicios), reparto/municipio. Al enviar arma el texto y abre WhatsApp. **No hay servidor**: no guardes nada.
 3. Usa componentes de shadcn-vue para los campos (`pnpm dlx shadcn-vue@latest add input select button label`).
 4. Cada campo con su `<label>`. Errores escritos en texto, no solo en rojo.
@@ -145,20 +142,20 @@ El cliente escribe como habla ("forrar sillas", "esponja", "cabecero", "carro") 
 
 **Listo cuando:** llenas el formulario en el celular y se abre WhatsApp con un mensaje ordenado y legible.
 
-## Tarea 10 — Botón de WhatsApp siempre visible · rama `feat/whatsapp-flotante`
+## Tarea 10 — Botón de WhatsApp siempre visible · rama `feat/floating-whatsapp`
 
 1. `src/components/layout/WhatsAppFlotante.astro` (sin Vue, no tiene estado): en el celular, una barra fija abajo; en PC, un botón redondo abajo a la derecha.
 2. Se pone una vez en el `Layout`, así sale en todas las páginas.
 3. En la página de un servicio o de un mueble, el mensaje menciona ese servicio o mueble (pásalo como prop desde el `Layout`).
 4. Que no tape el pie de página ni el contenido (deja espacio abajo).
 
-## Tarea 11 — Imágenes y dominio · rama `chore/imagenes-dominio`
+## Tarea 11 — Imágenes y dominio · rama `chore/images-and-domain`
 
 1. Cambia `public/img/taller.webp` por `src/assets/galeria/tela-sobre-espuma.jpg` y `public/img/sala.webp` por una foto de `src/assets/`. Borra `public/img/`. Todas las fotos con `<Image />` de `astro:assets`, `alt` descriptivo y `width`.
 2. El sitemap ya se genera solo (`@astrojs/sitemap`). Después de `pnpm build`, abre `dist/sitemap-0.xml` y comprueba que salen todas las páginas.
 3. Pon el dominio real en `site` de `astro.config.mjs` (pregúntale al revisor).
 
-## Tarea 12 — Revisión final · rama `chore/revision-final`
+## Tarea 12 — Revisión final · rama `chore/final-review`
 
 1. Lighthouse (DevTools → Lighthouse, modo celular) en Inicio, un servicio, Catálogo y Contacto. Objetivo: 90+ en todo.
 2. Pasa por [04-prohibido.md](./04-prohibido.md) y [06-diseno.md](./06-diseno.md) completos.
